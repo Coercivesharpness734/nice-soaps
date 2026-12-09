@@ -1,0 +1,149 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { BrandLockup } from "@/components/brand-lockup";
+import { useCart } from "@/components/cart-context";
+import { ArrowRight, Bag, Chat, Close, MapPin, Menu } from "@/components/icons";
+import { brand } from "@/lib/brand";
+import { navLinks } from "@/lib/products";
+
+export function Header() {
+  const { count, openCart } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen]);
+
+  const openChat = () => {
+    setMenuOpen(false);
+    window.dispatchEvent(
+      new CustomEvent("onyx:chat-open", { detail: { message: "" } }),
+    );
+  };
+
+  return (
+    <>
+      <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur-md">
+        <div className="shell flex h-16 items-center justify-between gap-4 md:h-[76px]">
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="-ml-2.5 flex h-11 w-11 items-center justify-center rounded-full text-ivory transition-colors hover:bg-white/5 lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <BrandLockup />
+          </div>
+
+          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-[13.5px] tracking-[0.02em] text-body transition-colors hover:text-ivory"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              onClick={openCart}
+              className="relative flex h-11 w-11 items-center justify-center rounded-full text-ivory transition-colors hover:bg-white/5"
+              aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
+            >
+              <Bag className="h-5 w-5" />
+              {count > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-semibold leading-none text-ink">
+                  {count > 9 ? "9+" : count}
+                </span>
+              )}
+            </button>
+            <a href="#shop" className="btn btn-gold ml-1 hidden h-10 min-h-0 px-5 text-[13px] md:inline-flex">
+              Shop now
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 z-[80] flex animate-fade-in flex-col bg-ink lg:hidden"
+        >
+          <div className="flex h-16 items-center justify-between border-b border-line px-5">
+            <BrandLockup />
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-ivory"
+              aria-label="Close menu"
+            >
+              <Close className="h-5 w-5" />
+            </button>
+          </div>
+
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-8">
+            <p className="eyebrow">Menu</p>
+            <div className="mt-5 flex flex-col">
+              {navLinks.map((link, i) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="group flex items-center justify-between border-b border-line py-4"
+                >
+                  <span className="flex items-baseline gap-3">
+                    <span className="text-[10px] tracking-[0.2em] text-gold/80">
+                      0{i + 1}
+                    </span>
+                    <span className="font-serif text-[29px] leading-none text-ivory">
+                      {link.label}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-body/60 transition-colors group-hover:text-gold" />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href="#shop"
+              onClick={() => setMenuOpen(false)}
+              className="btn btn-gold mt-8 w-full"
+            >
+              Shop now
+            </a>
+            <button onClick={openChat} className="btn btn-outline mt-3 w-full">
+              <Chat className="h-4 w-4" />
+              Chat with us
+            </button>
+
+            <div className="mt-9 space-y-3 text-[13px] text-body/70">
+              <p className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold/80" />
+                {brand.address}
+              </p>
+              <p>{brand.hours}</p>
+              <p>{brand.email}</p>
+            </div>
+          </nav>
+        </div>
+      )}
+    </>
+  );
+}
