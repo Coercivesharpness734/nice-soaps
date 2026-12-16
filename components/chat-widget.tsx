@@ -37,7 +37,7 @@ function replyFor(text: string): string {
   if (t.includes("bulk") || t.includes("wedding") || t.includes("hotel") || t.includes("corporate"))
     return "Happy to help with bulk. Tell me the quantity, the date and whether you'd like custom labels, and I'll send a quote.";
   if (t.includes("class") || t.includes("course") || t.includes("training") || t.includes("learn"))
-    return "Our live classes run in Nairobi or online, and the recorded course is self-paced. Tell me your level and I'll point you to the right one.";
+    return "Our live classes run at the Westlands workshop in Nairobi or online, and the recorded course is self-paced. Tell me your level and I'll point you to the right one.";
   if (t.includes("price") || t.includes("cost") || t.includes("how much"))
     return "Bars start at KES 1,200. Gift sets and classes are priced on the page — I can also put a bundle together for you.";
   if (t.includes("gift"))
@@ -84,17 +84,21 @@ export function ChatWidget() {
 
   useEffect(() => {
     const onOpen = (event: Event) => {
-      const detail = (event as CustomEvent<{ message?: string }>).detail;
+      const detail = (event as CustomEvent<{ message?: string; reply?: string }>).detail;
       setOpen(true);
       if (detail?.message) {
         const message = detail.message.slice(0, 800);
+        const reply = (
+          detail.reply ??
+          "Thank you — I have your order here. The team will confirm delivery and send a secure M-Pesa or card link in this thread."
+        ).slice(0, 800);
         setMessages((m) => [
           ...m,
           { id: nextId.current++, from: "me", text: message, time: stamp() },
           {
             id: nextId.current++,
             from: "shop",
-            text: "Thank you — I have your order here. The team will confirm delivery and send a secure M-Pesa or card link in this thread.",
+            text: reply,
             time: stamp(),
           },
         ]);

@@ -170,20 +170,26 @@ export type Course = {
   title: string;
   level: string;
   price: number; // [PLACEHOLDER]
-  meta: string;
-  next: string;
+  summary: string;
+  duration: string;
+  where: string;
+  schedule: string;
   format: "live" | "recorded";
   includes: string[];
 };
 
+// [PLACEHOLDER] Class times, formats and schedules are sample content.
 export const courses: Course[] = [
   {
     id: "c_live",
     title: "Cold-Process Soap Making — Live",
     level: "Beginner",
     price: 6500, // [PLACEHOLDER]
-    meta: "One day · Nairobi or online",
-    next: "Next class: [DATE]",
+    summary:
+      "The full cold-process method in one practical day, from lye safety to a wrapped bar.",
+    duration: "1 day · 10:00–16:00 EAT",
+    where: "Westlands, Nairobi or online",
+    schedule: "Saturdays · runs monthly",
     format: "live",
     includes: ["Lye-safety walkthrough", "All oils and moulds", "Four bars to take home"],
   },
@@ -192,8 +198,11 @@ export const courses: Course[] = [
     title: "The Soap Maker's Course",
     level: "Beginner to intermediate",
     price: 4800, // [PLACEHOLDER]
-    meta: "12 lessons · self-paced",
-    next: "Start anytime",
+    summary:
+      "Make your first bars at your own pace, with the full method broken into short lessons.",
+    duration: "12 lessons · self-paced",
+    where: "Online · start anytime",
+    schedule: "Access opens after payment",
     format: "recorded",
     includes: ["Signed video links", "Ask-the-instructor threads", "Certificate on completion"],
   },
@@ -202,8 +211,11 @@ export const courses: Course[] = [
     title: "Milk, Honey & Colour",
     level: "Intermediate",
     price: 5200, // [PLACEHOLDER]
-    meta: "Half day · Nairobi",
-    next: "Next class: [DATE]",
+    summary:
+      "A half-day for makers ready to move beyond a plain bar into milk, honey and natural colour.",
+    duration: "Half day · 14:00–17:00 EAT",
+    where: "Westlands, Nairobi",
+    schedule: "Selected Saturday afternoons",
     format: "live",
     includes: ["Milk soap method", "Natural colourants", "Starter kit included"],
   },
@@ -252,7 +264,7 @@ export const faqs = [
   },
   {
     q: "How does the training work?",
-    a: "Live classes run at the Nairobi workshop or online. Recorded courses are self-paced. Access opens after payment, and you can message the instructor inside each lesson.",
+    a: "Live classes run at the Westlands workshop in Nairobi or online, and recorded courses are self-paced. Access opens after payment, and you can message the instructor inside each lesson.",
   },
 ] as const;
 

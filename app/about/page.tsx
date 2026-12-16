@@ -29,9 +29,6 @@ export default function AboutPage() {
           Shop the soaps
           <ArrowRight className="h-4 w-4" />
         </Link>
-        <Link href="/contact" className="btn btn-outline w-full sm:w-auto">
-          Talk to us
-        </Link>
       </PageHero>
       <Why />
       <TrustStrip />

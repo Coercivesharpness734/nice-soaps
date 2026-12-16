@@ -38,7 +38,7 @@ Almost all content lives in two files. Edit once, it updates everywhere.
 | Products, prices, scents, badges, ingredients, stock status | `lib/products.ts` |
 | Skin-need tiles ("Sensitive skin", etc.) | `lib/products.ts` → `needs` |
 | Collection cards | `lib/products.ts` → `collections` |
-| Courses (titles, prices, dates, inclusions) | `lib/products.ts` → `courses` |
+| Courses (titles, prices, durations, locations, schedules, inclusions) | `lib/products.ts` → `courses` |
 | Reviews | `lib/products.ts` → `reviews` |
 | FAQ questions and answers | `lib/products.ts` → `faqs` |
 | Header nav links | `lib/products.ts` → `navLinks` |
@@ -52,7 +52,7 @@ Almost all content lives in two files. Edit once, it updates everywhere.
 
 ### Prices
 
-Every price is a whole number of KES in `lib/products.ts` and `lib/courses`. They are rendered
+Every price is a whole number of KES in `lib/products.ts`. They are rendered
 with `formatPrice()` in `lib/brand.ts`, so `1250` becomes `KSh 1,250`.
 
 ### Photos
@@ -78,8 +78,7 @@ To use real photos, replace the `<SoapArt … />` / `<HeroArt … />` elements w
 Keep the same wrapper `className` so crops, overlays and hover zooms still work. The hero expects
 roughly 16:11 landscape; product tiles expect square.
 
-Optional: generate a 1200×630 Open Graph image and save it as `public/images/og.jpg`
-(the metadata already points there).
+A 1200×630 Open Graph image lives at `public/images/og.jpg` (the metadata points there).
 
 ### Contact details
 
@@ -100,7 +99,7 @@ Change both to the live domain so canonical URLs, Open Graph tags and schema are
 
 Search for `PLACEHOLDER` in the codebase. The main ones:
 
-- Prices, class dates (`Next class: [DATE]`), review names and quotes
+- Prices, class times and schedules, review names and quotes
 - Phone, email, workshop address, WhatsApp number, social links
 - Policy text (have it reviewed by a Kenyan lawyer, Kenya Data Protection Act 2019)
 - `price` and `sku` in the Product JSON-LD are sample values
@@ -121,6 +120,9 @@ No awards, certifications, customer counts or medical claims are made anywhere o
   ```ts
   window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "…" } }));
   ```
+
+  `message` is sent on the visitor's behalf and answered as an order. Add `reply: "…"` to send a
+  prompt that expects a different canned response (used by the class "Enrol" buttons).
 
   Wire the submit handler to your backend or a support tool before launch.
 

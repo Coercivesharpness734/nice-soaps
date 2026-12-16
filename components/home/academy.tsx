@@ -1,19 +1,8 @@
-"use client";
-
+import Link from "next/link";
 import { AtelierArt } from "@/components/soap-art";
 import { ArrowRight, Calendar, Check, Play } from "@/components/icons";
 import { formatPrice } from "@/lib/brand";
-import { courses, type Course } from "@/lib/products";
-
-function openCourseChat(course: Course) {
-  window.dispatchEvent(
-    new CustomEvent("nice-soaps:chat-open", {
-      detail: {
-        message: `I'd like to enrol in "${course.title}" (${course.level}). Could you send me the next steps?`,
-      },
-    }),
-  );
-}
+import { courses } from "@/lib/products";
 
 export function Academy() {
   return (
@@ -66,13 +55,10 @@ export function Academy() {
               ))}
             </ul>
 
-            <button
-              onClick={() => openCourseChat(courses[0])}
-              className="btn btn-gold mt-7 w-full sm:w-auto"
-            >
-              Enrol now
+            <Link href="/training" className="btn btn-gold mt-7 w-full sm:w-auto">
+              View class details
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
             <p className="mt-3 text-[11px] text-body/60">
               Every class begins with lye safety. No experience needed.
             </p>
@@ -99,7 +85,8 @@ export function Academy() {
               <h3 className="mt-4 font-serif text-[21px] leading-snug text-ivory">
                 {course.title}
               </h3>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-body/60">{course.meta}</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-body/60">{course.duration}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-body/60">{course.where}</p>
 
               <ul className="mt-4 space-y-1.5">
                 {course.includes.map((item) => (
@@ -113,20 +100,11 @@ export function Academy() {
               <div className="mt-auto border-t border-line pt-4">
                 <p className="flex items-center gap-1.5 text-[11px] text-gold/80">
                   <Calendar className="h-3.5 w-3.5" />
-                  {course.next}
+                  {course.schedule}
                 </p>
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="font-serif text-[24px] leading-none text-ivory">
-                    {formatPrice(course.price)}
-                  </span>
-                  <button
-                    onClick={() => openCourseChat(course)}
-                    className="flex min-h-[44px] items-center gap-1.5 border border-gold/45 px-4 text-[10px] uppercase tracking-[0.16em] text-gold transition-colors hover:bg-gold hover:text-ink"
-                  >
-                    Enrol
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <p className="mt-3 font-serif text-[24px] leading-none text-ivory">
+                  {formatPrice(course.price)}
+                </p>
               </div>
             </article>
           ))}

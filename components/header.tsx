@@ -14,6 +14,7 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const onShop = isActive("/shop");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -90,9 +91,11 @@ export function Header() {
                 </span>
               )}
             </button>
-            <Link href="/shop" className="btn btn-gold ml-1 hidden h-10 min-h-0 px-5 text-[13px] md:inline-flex">
-              Shop now
-            </Link>
+            {!onShop && (
+              <Link href="/shop" className="btn btn-gold ml-1 hidden h-10 min-h-0 px-5 text-[13px] md:inline-flex">
+                Shop now
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -148,13 +151,15 @@ export function Header() {
               })}
             </div>
 
-            <Link
-              href="/shop"
-              onClick={() => setMenuOpen(false)}
-              className="btn btn-gold mt-8 w-full"
-            >
-              Shop now
-            </Link>
+            {!onShop && (
+              <Link
+                href="/shop"
+                onClick={() => setMenuOpen(false)}
+                className="btn btn-gold mt-8 w-full"
+              >
+                Shop now
+              </Link>
+            )}
             <button onClick={openChat} className="btn btn-outline mt-3 w-full">
               <Chat className="h-4 w-4" />
               Chat with us

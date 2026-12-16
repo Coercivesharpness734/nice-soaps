@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ChatSection } from "@/components/home/chat-section";
 import { ChatOpenButton } from "@/components/chat-open-button";
-import { CustomOrders } from "@/components/home/custom-orders";
 import { Faq } from "@/components/home/faq";
 import { PageHero } from "@/components/page-hero";
 import { ArrowRight, Chat, Clock, MapPin, Whatsapp } from "@/components/icons";
@@ -83,9 +82,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <ChatSection />
-      <CustomOrders />
-      <Faq />
+      <ChatSection showCta={false} />
+      <Faq showAsk={false} />
     </>
   );
 }

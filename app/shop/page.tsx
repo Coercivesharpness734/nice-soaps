@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BestSellers } from "@/components/home/best-sellers";
 import { Collections } from "@/components/home/collections";
 import { TrustStrip } from "@/components/home/trust-strip";
-import { ChatOpenButton } from "@/components/chat-open-button";
 import { PageHero } from "@/components/page-hero";
 import { ArrowRight } from "@/components/icons";
 
@@ -26,11 +25,10 @@ export default function ShopPage() {
         }
         description="Cold-processed in small batches in Nairobi, cut and wrapped by hand. Pick by skin need, scent or collection — or start with the charcoal bar people keep coming back for."
       >
-        <Link href="#collections" className="btn btn-outline w-full sm:w-auto">
-          Explore collections
+        <Link href="#shop" className="btn btn-gold w-full sm:w-auto">
+          Browse the bars
           <ArrowRight className="h-4 w-4" />
         </Link>
-        <ChatOpenButton label="Not sure? Ask in chat" />
       </PageHero>
       <TrustStrip />
       <BestSellers eyebrow="All soaps" title="Find your bar." showViewAll={false} />

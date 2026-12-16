@@ -8,7 +8,7 @@ const bullets = [
   "Custom, bulk and gift requests",
 ];
 
-export function ChatSection() {
+export function ChatSection({ showCta = true }: { showCta?: boolean }) {
   const openChat = () =>
     window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }));
 
@@ -37,13 +37,17 @@ export function ChatSection() {
             ))}
           </ul>
 
-          <button onClick={openChat} className="btn btn-gold mt-7 w-full sm:w-auto">
-            Start a chat
-            <ArrowRight className="h-4 w-4" />
-          </button>
-          <p className="mt-3 text-[11px] text-body/60">
-            Replies during business hours: Mon–Sat, 9:00–18:00 EAT.
-          </p>
+          {showCta && (
+            <>
+              <button onClick={openChat} className="btn btn-gold mt-7 w-full sm:w-auto">
+                Start a chat
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <p className="mt-3 text-[11px] text-body/60">
+                Replies during business hours: Mon–Sat, 9:00–18:00 EAT.
+              </p>
+            </>
+          )}
         </div>
 
         <div className="relative">

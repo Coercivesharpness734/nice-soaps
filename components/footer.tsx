@@ -27,7 +27,7 @@ const columns = [
     links: [
       { label: "Chat with us", href: "/contact#chat" },
       { label: "FAQ", href: "/contact#faq" },
-      { label: "Bulk orders", href: "/contact#custom" },
+      { label: "Bulk orders", href: "/#custom" },
     ],
   },
 ];

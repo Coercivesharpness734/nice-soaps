@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Chat, ChevronDown } from "@/components/icons";
 import { faqs } from "@/lib/products";
 
-export function Faq() {
+export function Faq({ showAsk = true }: { showAsk?: boolean } = {}) {
   const [open, setOpen] = useState(0);
 
   return (
@@ -19,15 +19,17 @@ export function Faq() {
             Delivery, payment, ingredients, returns and training. If yours isn&rsquo;t here, ask us
             in chat.
           </p>
-          <button
-            onClick={() =>
-              window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }))
-            }
-            className="btn btn-outline mt-6 w-full sm:w-auto"
-          >
-            <Chat className="h-4 w-4" />
-            Ask us instead
-          </button>
+          {showAsk && (
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }))
+              }
+              className="btn btn-outline mt-6 w-full sm:w-auto"
+            >
+              <Chat className="h-4 w-4" />
+              Ask us instead
+            </button>
+          )}
         </div>
 
         <div className="border-t border-line">
