@@ -5,7 +5,8 @@ Black-and-gold, editorial layout, real cart drawer and an in-page chat panel.
 
 - **Tagline:** The Natural Touch
 - **Stack:** Next.js 15 (App Router) · React 19 · Tailwind CSS 3 · TypeScript
-- **One page** (`/`) plus `/policies`
+- **Pages:** `/` (landing), `/shop`, `/training`, `/about`, `/contact`, `/policies`
+- **Navigation:** each header tab opens its own page; the landing page keeps the full editorial overview
 
 ---
 
@@ -42,6 +43,8 @@ Almost all content lives in two files. Edit once, it updates everywhere.
 | FAQ questions and answers | `lib/products.ts` → `faqs` |
 | Header nav links | `lib/products.ts` → `navLinks` |
 | Section copy and layout | `components/home/*.tsx` |
+| Page heroes | `components/page-hero.tsx` |
+| Shop, Training, About, Contact pages | `app/shop`, `app/training`, `app/about`, `app/contact` |
 | Header, footer, cart drawer, chat widget | `components/*.tsx` |
 | Colours, fonts, buttons, form fields | `app/globals.css`, `tailwind.config.ts` |
 | Metadata, Open Graph, JSON-LD | `app/layout.tsx`, `app/page.tsx` |

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SoapArt } from "@/components/soap-art";
 import { ArrowRight } from "@/components/icons";
 import { needs } from "@/lib/products";
@@ -21,7 +22,7 @@ export function Needs() {
 
         <div className="mt-9 grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
           {needs.map((need) => (
-            <a
+            <Link
               key={need.label}
               href={need.href}
               className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden border border-line transition-colors duration-300 hover:border-gold/45"
@@ -48,7 +49,7 @@ export function Needs() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

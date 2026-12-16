@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BrandLockup } from "@/components/brand-lockup";
 import { Instagram, Music, Whatsapp } from "@/components/icons";
 import { brand } from "@/lib/brand";
@@ -6,27 +7,27 @@ const columns = [
   {
     title: "Shop",
     links: [
-      { label: "Best sellers", href: "#shop" },
-      { label: "The Deep Clean Collection", href: "#collections" },
-      { label: "The Glow Collection", href: "#collections" },
-      { label: "Gift sets", href: "#collections" },
+      { label: "Best sellers", href: "/shop" },
+      { label: "The Deep Clean Collection", href: "/shop#collections" },
+      { label: "The Glow Collection", href: "/shop#collections" },
+      { label: "Gift sets", href: "/shop#collections" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { label: "Live classes", href: "#training" },
-      { label: "Recorded courses", href: "#training" },
-      { label: "Starter kits", href: "#training" },
-      { label: "Certificates", href: "#training" },
+      { label: "Live classes", href: "/training" },
+      { label: "Recorded courses", href: "/training" },
+      { label: "Starter kits", href: "/training" },
+      { label: "Certificates", href: "/training" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "Chat with us", href: "#chat" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Bulk orders", href: "#custom" },
+      { label: "Chat with us", href: "/contact#chat" },
+      { label: "FAQ", href: "/contact#faq" },
+      { label: "Bulk orders", href: "/contact#custom" },
     ],
   },
 ];
@@ -40,7 +41,7 @@ const policyLinks = [
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-line bg-[#0e0e0e]">
+    <footer className="border-t border-line bg-[#0e0e0e]">
       <div className="shell pt-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
@@ -101,12 +102,12 @@ export function Footer() {
               <ul className="mt-1.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="flex min-h-9 items-center text-[13px] text-body/60 transition-colors hover:text-ivory"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -131,13 +132,13 @@ export function Footer() {
           </p>
           <nav aria-label="Policies" className="flex flex-wrap gap-x-5 gap-y-2">
             {policyLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-[11px] text-body/60 transition-colors hover:text-ivory"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

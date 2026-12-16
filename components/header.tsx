@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLockup } from "@/components/brand-lockup";
 import { useCart } from "@/components/cart-context";
@@ -10,7 +11,9 @@ import { navLinks } from "@/lib/products";
 
 export function Header() {
   const { count, openCart } = useCart();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -51,15 +54,27 @@ export function Header() {
           </div>
 
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-[13.5px] tracking-[0.02em] text-body transition-colors hover:text-ivory"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative py-2 text-[13.5px] tracking-[0.02em] transition-colors hover:text-ivory ${
+                    active ? "text-gold" : "text-body"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-0.5 left-1/2 h-px -translate-x-1/2 bg-gold transition-all duration-300 ${
+                      active ? "w-5 opacity-100" : "w-0 opacity-0"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
@@ -75,9 +90,9 @@ export function Header() {
                 </span>
               )}
             </button>
-            <a href="#shop" className="btn btn-gold ml-1 hidden h-10 min-h-0 px-5 text-[13px] md:inline-flex">
+            <Link href="/shop" className="btn btn-gold ml-1 hidden h-10 min-h-0 px-5 text-[13px] md:inline-flex">
               Shop now
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -101,33 +116,45 @@ export function Header() {
           <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-8">
             <p className="eyebrow">Menu</p>
             <div className="mt-5 flex flex-col">
-              {navLinks.map((link, i) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-center justify-between border-b border-line py-4"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="text-[10px] tracking-[0.2em] text-gold/80">
-                      0{i + 1}
+              {navLinks.map((link, i) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className="group flex items-center justify-between border-b border-line py-4"
+                  >
+                    <span className="flex items-baseline gap-3">
+                      <span className={`text-[10px] tracking-[0.2em] ${active ? "text-gold" : "text-gold/80"}`}>
+                        0{i + 1}
+                      </span>
+                      <span
+                        className={`font-serif text-[29px] leading-none ${
+                          active ? "text-gold" : "text-ivory"
+                        }`}
+                      >
+                        {link.label}
+                      </span>
                     </span>
-                    <span className="font-serif text-[29px] leading-none text-ivory">
-                      {link.label}
-                    </span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-body/60 transition-colors group-hover:text-gold" />
-                </a>
-              ))}
+                    <ArrowRight
+                      className={`h-4 w-4 transition-colors ${
+                        active ? "text-gold" : "text-body/60 group-hover:text-gold"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
             </div>
 
-            <a
-              href="#shop"
+            <Link
+              href="/shop"
               onClick={() => setMenuOpen(false)}
               className="btn btn-gold mt-8 w-full"
             >
               Shop now
-            </a>
+            </Link>
             <button onClick={openChat} className="btn btn-outline mt-3 w-full">
               <Chat className="h-4 w-4" />
               Chat with us

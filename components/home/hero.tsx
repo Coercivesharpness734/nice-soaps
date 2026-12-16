@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HeroArt } from "@/components/hero-art";
 import { ArrowRight } from "@/components/icons";
 
@@ -27,13 +28,13 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#shop" className="btn btn-gold w-full sm:w-auto">
+            <Link href="/shop" className="btn btn-gold w-full sm:w-auto">
               Shop soaps
               <ArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#training" className="btn btn-outline w-full sm:w-auto">
+            </Link>
+            <Link href="/training" className="btn btn-outline w-full sm:w-auto">
               Learn soap-making
-            </a>
+            </Link>
           </div>
         </div>
       </div>

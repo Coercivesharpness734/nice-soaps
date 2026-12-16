@@ -145,7 +145,7 @@ export default function PoliciesPage() {
       </div>
 
       <div className="mt-14 border-t border-line pt-6">
-        <Link href="/" className="link-gold text-[13px]">
+        <Link href="/shop" className="link-gold text-[13px]">
           ← Back to the shop
         </Link>
       </div>

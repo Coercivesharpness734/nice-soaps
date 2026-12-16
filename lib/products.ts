@@ -120,25 +120,25 @@ export const needs = [
     label: "Sensitive skin",
     note: "Milk, oat, calendula",
     art: "milk" as ArtVariant,
-    href: "#shop",
+    href: "/shop",
   },
   {
     label: "Oily skin",
     note: "Charcoal, neem, clay",
     art: "charcoal" as ArtVariant,
-    href: "#shop",
+    href: "/shop",
   },
   {
     label: "Moisturising",
     note: "Shea, honey, almond",
     art: "honey" as ArtVariant,
-    href: "#shop",
+    href: "/shop",
   },
   {
     label: "Fresh & clean",
     note: "Tea tree, vetiver",
     art: "neem" as ArtVariant,
-    href: "#shop",
+    href: "/shop",
   },
 ] as const;
 
@@ -257,8 +257,8 @@ export const faqs = [
 ] as const;
 
 export const navLinks = [
-  { label: "Shop", href: "#shop" },
-  { label: "Training", href: "#training" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Shop", href: "/shop" },
+  { label: "Training", href: "/training" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
