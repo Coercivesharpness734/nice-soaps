@@ -23,7 +23,7 @@ export function Why() {
     <section id="about" className="border-b border-line py-16 sm:py-24" aria-labelledby="about-title">
       <div className="shell grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
         <div>
-          <p className="eyebrow">Why Onyx &amp; Gold</p>
+          <p className="eyebrow">Why Nice Soaps</p>
           <h2 id="about-title" className="mt-3 max-w-[14ch] text-balance text-[32px] leading-[1.02] sm:text-[44px]">
             Soap, the slow way.
           </h2>

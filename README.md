@@ -1,9 +1,9 @@
-# Onyx & Gold
+# Nice Soaps
 
-A mobile-first landing page for **Onyx & Gold**, a handmade soap brand in Nairobi, Kenya.
+A mobile-first landing page for **Nice Soaps**, a handmade soap brand in Nairobi, Kenya.
 Black-and-gold, editorial layout, real cart drawer and an in-page chat panel.
 
-- **Tagline:** Pure. Handmade. Golden.
+- **Tagline:** The Natural Touch
 - **Stack:** Next.js 15 (App Router) · React 19 · Tailwind CSS 3 · TypeScript
 - **One page** (`/`) plus `/policies`
 
@@ -108,7 +108,7 @@ No awards, certifications, customer counts or medical claims are made anywhere o
 
 ## Cart and chat
 
-- **Cart** is a real `localStorage` drawer (`onyx-and-gold.cart.v1`). "Send order in chat" opens the
+- **Cart** is a real `localStorage` drawer (`nice-soaps.cart.v1`). "Send order in chat" opens the
   chat widget with the order summary pre-filled; the actual M-Pesa / card link is promised in chat.
   There is no checkout route yet.
 - **Chat** is a client-side demo (`components/chat-widget.tsx`) with canned replies and quick
@@ -116,7 +116,7 @@ No awards, certifications, customer counts or medical claims are made anywhere o
   Trigger it programmatically with:
 
   ```ts
-  window.dispatchEvent(new CustomEvent("onyx:chat-open", { detail: { message: "…" } }));
+  window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "…" } }));
   ```
 
   Wire the submit handler to your backend or a support tool before launch.

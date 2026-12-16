@@ -11,7 +11,7 @@ const uses = [
 export function CustomOrders() {
   const requestQuote = () =>
     window.dispatchEvent(
-      new CustomEvent("onyx:chat-open", {
+      new CustomEvent("nice-soaps:chat-open", {
         detail: {
           message:
             "I'd like a quote for a bulk order. Here's what I have in mind — quantity, date and any custom labels:",

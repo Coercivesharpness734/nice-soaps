@@ -1,13 +1,13 @@
 /**
- * ONYX & GOLD — brand constants.
+ * NICE SOAPS — brand constants.
  *
  * Everything marked [PLACEHOLDER] is sample content to replace before launch.
  * Swap it here once and it updates across the whole site.
  */
 export const brand = {
-  name: "Onyx & Gold",
-  legalName: "Onyx & Gold",
-  tagline: "Pure. Handmade. Golden.",
+  name: "Nice Soaps",
+  legalName: "Nice Soaps",
+  tagline: "The Natural Touch",
   description:
     "Handmade soap and soap-making classes in Nairobi, Kenya. Natural oils, shea butter and botanicals, made in small batches.",
   city: "Nairobi",

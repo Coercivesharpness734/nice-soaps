@@ -21,8 +21,8 @@ export function Collections() {
             </h2>
           </div>
           <p className="max-w-[34ch] text-[13.5px] leading-relaxed text-body/60">
-            Choose the Onyx bars for a deeper clean, or the Gold collection for something softer,
-            warmer, and easier to give away.
+            Choose the Deep Clean collection for a deeper wash, or the Glow collection for
+            something softer, warmer, and easier to give away.
           </p>
         </div>
 

@@ -10,7 +10,7 @@ const initialMessages: Msg[] = [
   {
     id: 1,
     from: "shop",
-    text: "Karibu! You're chatting with Onyx & Gold. Ask about a bar, an order, a class — or a gift.",
+    text: "Karibu! You're chatting with Nice Soaps. Ask about a bar, an order, a class — or a gift.",
     time: "Just now",
   },
   {
@@ -100,8 +100,8 @@ export function ChatWidget() {
         ]);
       }
     };
-    window.addEventListener("onyx:chat-open", onOpen);
-    return () => window.removeEventListener("onyx:chat-open", onOpen);
+    window.addEventListener("nice-soaps:chat-open", onOpen);
+    return () => window.removeEventListener("nice-soaps:chat-open", onOpen);
   }, []);
 
   useEffect(() => {
@@ -132,7 +132,7 @@ export function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-gold text-ink shadow-[0_10px_40px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-gold-hover hover:shadow-[0_0_32px_rgba(201,162,39,0.35)] sm:bottom-6 sm:right-6"
-        aria-label={open ? "Close chat" : "Chat with Onyx & Gold"}
+        aria-label={open ? "Close chat" : "Chat with Nice Soaps"}
         aria-expanded={open}
         aria-controls="chat-panel"
       >
@@ -143,7 +143,7 @@ export function ChatWidget() {
         <div
           id="chat-panel"
           role="dialog"
-          aria-label="Chat with Onyx & Gold"
+          aria-label="Chat with Nice Soaps"
           className="fixed bottom-[92px] left-4 right-4 z-[90] flex max-h-[min(640px,calc(100svh-120px))] animate-menu-in flex-col overflow-hidden rounded-xl border border-line bg-card shadow-[0_30px_80px_rgba(0,0,0,0.7)] sm:bottom-[96px] sm:left-auto sm:right-6 sm:w-[384px]"
         >
           <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-4">
@@ -152,7 +152,7 @@ export function ChatWidget() {
                 <Gem className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-[14px] leading-tight text-ivory">Onyx &amp; Gold</p>
+                <p className="text-[14px] leading-tight text-ivory">Nice Soaps</p>
                 <p className="mt-1 flex items-center gap-1.5 text-[11px] leading-tight text-body/60">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />
                   Usually replies in a few hours

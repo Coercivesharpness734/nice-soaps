@@ -9,7 +9,7 @@ const points = [
 
 export function TrustStrip() {
   return (
-    <section className="border-b border-line bg-[#0e0e0e]" aria-label="Why buy from Onyx & Gold">
+    <section className="border-b border-line bg-[#0e0e0e]" aria-label="Why buy from Nice Soaps">
       <div className="shell grid grid-cols-2 gap-x-5 gap-y-5 py-6 sm:py-7 md:grid-cols-4">
         {points.map(({ icon: Icon, title, note }) => (
           <div key={title} className="flex items-start gap-3">

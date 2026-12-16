@@ -10,7 +10,7 @@ const bullets = [
 
 export function ChatSection() {
   const openChat = () =>
-    window.dispatchEvent(new CustomEvent("onyx:chat-open", { detail: { message: "" } }));
+    window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }));
 
   return (
     <section id="chat" className="border-b border-line py-16 sm:py-24" aria-labelledby="chat-title">
@@ -57,7 +57,7 @@ export function ChatSection() {
                   <Gem className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12.5px] leading-tight text-ivory">Onyx &amp; Gold</p>
+                  <p className="text-[12.5px] leading-tight text-ivory">Nice Soaps</p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-body/60">
                     <span className="h-1 w-1 rounded-full bg-gold" aria-hidden />
                     Usually replies in a few hours

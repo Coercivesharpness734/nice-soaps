@@ -33,7 +33,7 @@ export function CartDrawer() {
       .join("\n");
     closeCart();
     window.dispatchEvent(
-      new CustomEvent("onyx:chat-open", {
+      new CustomEvent("nice-soaps:chat-open", {
         detail: {
           message: `I'd like to order:\n${orderLines}\nSubtotal: ${formatPrice(subtotal)}`,
         },

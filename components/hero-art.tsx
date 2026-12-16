@@ -96,7 +96,7 @@ export function HeroArt({ className }: { className?: string }) {
         h={226}
         rotate={-4}
         palette={palettes.charcoal}
-        id="hero-onyx"
+        id="hero-charcoal"
       />
 
       {/* cut bars showing texture */}

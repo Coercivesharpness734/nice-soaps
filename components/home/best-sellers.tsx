@@ -45,7 +45,7 @@ export function BestSellers() {
                   </span>
                 )}
                 <span className="absolute right-3 top-3 text-[8.5px] uppercase tracking-[0.16em] text-body/60">
-                  {product.collection}
+                  {product.collection.replace("-", " ")}
                 </span>
               </div>
 

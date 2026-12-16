@@ -22,11 +22,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://onyxandgold.co.ke"; // [PLACEHOLDER] production domain
+const siteUrl = "https://nicesoaps.co.ke"; // [PLACEHOLDER] production domain
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Onyx & Gold | Handmade Soap in Kenya",
+  title: "Nice Soaps | Handmade Soap in Kenya",
   description:
     "Handmade soap and soap-making classes in Nairobi, Kenya. Natural oils, shea butter and botanicals, made in small batches. Pay with M-Pesa or card, delivered across Kenya.",
   keywords: [
@@ -35,30 +35,30 @@ export const metadata: Metadata = {
     "soap making classes Nairobi",
     "M-Pesa soap shop",
     "black soap Kenya",
-    "Onyx and Gold soap",
+    "Nice Soaps handmade soap",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_KE",
     url: "/",
-    siteName: "Onyx & Gold",
-    title: "Onyx & Gold | Handmade Soap in Kenya",
+    siteName: "Nice Soaps",
+    title: "Nice Soaps | Handmade Soap in Kenya",
     description:
-      "Handmade soap with a golden touch. Natural ingredients, small batches, soap-making classes. Nairobi, Kenya.",
+      "Handmade soap with a natural touch. Natural ingredients, small batches, soap-making classes. Nairobi, Kenya.",
     images: [
       {
         url: "/images/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Onyx & Gold — handmade soap with a golden touch",
+        alt: "Nice Soaps — handmade soap with a natural touch",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Onyx & Gold | Handmade Soap in Kenya",
-    description: "Handmade soap with a golden touch. Nairobi, Kenya.",
+    title: "Nice Soaps | Handmade Soap in Kenya",
+    description: "Handmade soap with a natural touch. Nairobi, Kenya.",
     images: ["/images/og.jpg"],
   },
   robots: { index: true, follow: true },

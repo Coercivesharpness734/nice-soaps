@@ -7,7 +7,7 @@ export type ArtVariant =
   | "clay"
   | "bundle";
 
-export type Collection = "onyx" | "gold" | "classic";
+export type Collection = "deep-clean" | "glow" | "classic";
 
 export type Product = {
   id: string;
@@ -28,13 +28,13 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    id: "p_onyx_01",
+    id: "p_deepclean_01",
     slug: "charcoal-and-black-seed",
     name: "Charcoal & Black Seed",
-    number: "Onyx No. 01",
+    number: "Deep Clean No. 01",
     scent: "Smoky · resinous",
     note: "Deep clean, quiet finish",
-    collection: "onyx",
+    collection: "deep-clean",
     needs: ["Oily", "Fresh & clean"],
     price: 1250, // [PLACEHOLDER]
     art: "charcoal",
@@ -43,13 +43,13 @@ export const products: Product[] = [
     stockStatus: "in-stock",
   },
   {
-    id: "p_gold_02",
+    id: "p_glow_02",
     slug: "honey-turmeric-and-oat",
     name: "Honey, Turmeric & Oat",
-    number: "Gold No. 02",
+    number: "Glow No. 02",
     scent: "Warm · sweet",
     note: "Soft, brightening, gentle",
-    collection: "gold",
+    collection: "glow",
     needs: ["Moisturising", "Sensitive"],
     price: 1350, // [PLACEHOLDER]
     art: "honey",
@@ -75,10 +75,10 @@ export const products: Product[] = [
     id: "p_neem_tea_tree",
     slug: "neem-and-tea-tree",
     name: "Neem & Tea Tree",
-    number: "Onyx No. 04",
+    number: "Deep Clean No. 04",
     scent: "Herbal · clean",
     note: "For skin that runs hot",
-    collection: "onyx",
+    collection: "deep-clean",
     needs: ["Oily", "Fresh & clean"],
     price: 1300, // [PLACEHOLDER]
     art: "neem",
@@ -103,10 +103,10 @@ export const products: Product[] = [
     id: "p_rose_clay",
     slug: "rose-clay-and-vetiver",
     name: "Rose Clay & Vetiver",
-    number: "Gold No. 06",
+    number: "Glow No. 06",
     scent: "Earthy · mineral",
     note: "Grounded, a little smoky",
-    collection: "gold",
+    collection: "glow",
     needs: ["Moisturising", "Fresh & clean"],
     price: 1400, // [PLACEHOLDER]
     art: "clay",
@@ -144,19 +144,19 @@ export const needs = [
 
 export const collections = [
   {
-    key: "onyx",
+    key: "deep-clean",
     number: "01",
-    title: "The Onyx Collection",
-    copy: "Charcoal and black seed. Deep clean, quiet finish, no tightness afterwards.",
+    title: "The Deep Clean Collection",
+    copy: "Charcoal, neem and black seed. Deep clean, quiet finish, no tightness afterwards.",
     art: "charcoal" as ArtVariant,
-    cta: "Shop the Onyx collection",
+    cta: "Shop the Deep Clean collection",
     href: "#shop",
     gold: false,
   },
   {
-    key: "gold",
+    key: "glow",
     number: "02",
-    title: "The Gold Collection",
+    title: "The Glow Collection",
     copy: "Honey, turmeric, oat and shea — boxed as gift sets, with a hand-written note.",
     art: "bundle" as ArtVariant,
     cta: "Shop gift sets",
@@ -219,10 +219,10 @@ export const reviews = [
   },
   {
     quote:
-      "I bought the Gold set for my mother and ended up keeping it. The honey bar is beautiful, and the wrapping felt like a gift.",
+      "I bought the Glow set for my mother and ended up keeping it. The honey bar is beautiful, and the wrapping felt like a gift.",
     name: "Achieng O.",
     city: "Kisumu",
-    product: "The Gold Collection",
+    product: "The Glow Collection",
   },
   {
     quote:

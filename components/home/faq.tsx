@@ -21,7 +21,7 @@ export function Faq() {
           </p>
           <button
             onClick={() =>
-              window.dispatchEvent(new CustomEvent("onyx:chat-open", { detail: { message: "" } }))
+              window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }))
             }
             className="btn btn-outline mt-6 w-full sm:w-auto"
           >

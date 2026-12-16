@@ -29,7 +29,7 @@ export function Header() {
   const openChat = () => {
     setMenuOpen(false);
     window.dispatchEvent(
-      new CustomEvent("onyx:chat-open", { detail: { message: "" } }),
+      new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }),
     );
   };
 

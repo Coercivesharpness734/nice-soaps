@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0B0B0B"/>
-  <g fill="none" stroke="#C9A227" stroke-width="2" stroke-linejoin="round">
-    <path d="M20 14h24l8 13-20 25L12 27Z"/>
-    <path d="M12 27h40M20 14l6 13 6 25 6-25 6-13" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68">
+  <rect width="64" height="68" rx="12" fill="#0B0B0B"/>
+  <g fill="none" stroke="#E3C766" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M24.5 18.5 22 12.4l5.2 2.9L32 8.6l4.8 6.7 5.2-2.9-2.5 6.1Z"/>
+    <path d="M14.5 24h35v15c0 9.8-8 16.2-17.5 20.8C22.5 55.2 14.5 48.8 14.5 39Z"/>
+  </g>
+  <g fill="#E3C766">
+    <circle cx="22" cy="11.8" r="1.5"/>
+    <circle cx="32" cy="8" r="1.6"/>
+    <circle cx="42" cy="11.8" r="1.5"/>
+    <rect x="23.5" y="18.6" width="17" height="1.7" rx="0.8"/>
+    <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="-0.5">NS</text>
   </g>
 </svg>

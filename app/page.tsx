@@ -16,18 +16,18 @@ import { Why } from "@/components/home/why";
 import { products } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Onyx & Gold | Handmade Soap in Kenya",
+  title: "Nice Soaps | Handmade Soap in Kenya",
   description:
-    "Handmade soap with a golden touch. Natural oils and botanicals, made in small batches in Nairobi. Shop soaps, gift sets and soap-making classes. M-Pesa and card accepted.",
+    "Handmade soap with a natural touch. Natural oils and botanicals, made in small batches in Nairobi. Shop soaps, gift sets and soap-making classes. M-Pesa and card accepted.",
 };
 
-const site = "https://onyxandgold.co.ke"; // [PLACEHOLDER] production domain
+const site = "https://nicesoaps.co.ke"; // [PLACEHOLDER] production domain
 const hero = products[0];
 
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Onyx & Gold",
+  name: "Nice Soaps",
   description:
     "Handmade soap and soap-making classes in Nairobi, Kenya. Natural oils, shea butter and botanicals, made in small batches.",
   url: site,
@@ -59,8 +59,8 @@ const productSchema = {
   image: `${site}/images/og.jpg`,
   description:
     "A handmade cold-process soap bar with activated charcoal, black seed oil, shea butter and olive oil. Made in small batches in Nairobi, Kenya.",
-  sku: "ONYX-01",
-  brand: { "@type": "Brand", name: "Onyx & Gold" },
+  sku: "NS-01",
+  brand: { "@type": "Brand", name: "Nice Soaps" },
   offers: {
     "@type": "Offer",
     url: `${site}/#shop`,

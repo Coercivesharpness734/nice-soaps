@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Policies",
   description:
-    "Privacy, terms, delivery and returns, and cookie policy for Onyx & Gold, handmade soap in Nairobi, Kenya.",
+    "Privacy, terms, delivery and returns, and cookie policy for Nice Soaps, handmade soap in Nairobi, Kenya.",
 };
 
 const sections = [
@@ -16,7 +16,7 @@ const sections = [
 export default function PoliciesPage() {
   return (
     <div className="shell max-w-[52rem] py-14 sm:py-20">
-      <p className="eyebrow">Onyx &amp; Gold</p>
+      <p className="eyebrow">Nice Soaps</p>
       <h1 className="mt-3 text-[38px] leading-[1.02] sm:text-[52px]">Policies, in plain English.</h1>
       <p className="mt-4 max-w-[60ch] text-[14.5px] leading-relaxed text-body/60">
         Last updated: [DATE]. These pages explain how we handle your information, orders and

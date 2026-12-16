@@ -7,7 +7,7 @@ import { courses, type Course } from "@/lib/products";
 
 function openCourseChat(course: Course) {
   window.dispatchEvent(
-    new CustomEvent("onyx:chat-open", {
+    new CustomEvent("nice-soaps:chat-open", {
       detail: {
         message: `I'd like to enrol in "${course.title}" (${course.level}). Could you send me the next steps?`,
       },
@@ -41,7 +41,7 @@ export function Academy() {
           </div>
 
           <div>
-            <p className="eyebrow">Onyx &amp; Gold Academy</p>
+            <p className="eyebrow">Nice Soaps Academy</p>
             <h2
               id="academy-title"
               className="mt-3 max-w-[15ch] text-balance text-[32px] leading-[1.02] sm:text-[46px]"

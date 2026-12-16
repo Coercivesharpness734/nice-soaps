@@ -7,8 +7,8 @@ const columns = [
     title: "Shop",
     links: [
       { label: "Best sellers", href: "#shop" },
-      { label: "The Onyx Collection", href: "#collections" },
-      { label: "The Gold Collection", href: "#collections" },
+      { label: "The Deep Clean Collection", href: "#collections" },
+      { label: "The Glow Collection", href: "#collections" },
       { label: "Gift sets", href: "#collections" },
     ],
   },
@@ -51,14 +51,14 @@ export function Footer() {
             <div className="mt-6 flex items-center gap-2.5">
               <a
                 href={brand.social.instagram}
-                aria-label="Onyx & Gold on Instagram"
+                aria-label="Nice Soaps on Instagram"
                 className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
               >
                 <Instagram className="h-4 w-4" />
               </a>
               <a
                 href={brand.social.tiktok}
-                aria-label="Onyx & Gold on TikTok"
+                aria-label="Nice Soaps on TikTok"
                 className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
               >
                 <Music className="h-4 w-4" />
@@ -67,7 +67,7 @@ export function Footer() {
                 href={brand.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with Onyx & Gold on WhatsApp"
+                aria-label="Chat with Nice Soaps on WhatsApp"
                 className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
               >
                 <Whatsapp className="h-4 w-4" />

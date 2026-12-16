@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section
       className="relative isolate overflow-hidden border-b border-line"
-      aria-label="Onyx & Gold handmade soap"
+      aria-label="Nice Soaps handmade soap"
     >
       <HeroArt className="absolute inset-0 h-full w-full" />
       <div aria-hidden className="hero-overlay absolute inset-0" />
