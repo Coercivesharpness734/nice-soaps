@@ -1,6 +1,4 @@
-"use client";
-
-import { ArrowRight, Check, Gem } from "@/components/icons";
+import { Check, Gem } from "@/components/icons";
 
 const bullets = [
   "Product advice before you buy",
@@ -8,10 +6,7 @@ const bullets = [
   "Custom, bulk and gift requests",
 ];
 
-export function ChatSection({ showCta = true }: { showCta?: boolean }) {
-  const openChat = () =>
-    window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "" } }));
-
+export function ChatSection() {
   return (
     <section id="chat" className="border-b border-line py-16 sm:py-24" aria-labelledby="chat-title">
       <div className="shell grid items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
@@ -37,17 +32,9 @@ export function ChatSection({ showCta = true }: { showCta?: boolean }) {
             ))}
           </ul>
 
-          {showCta && (
-            <>
-              <button onClick={openChat} className="btn btn-gold mt-7 w-full sm:w-auto">
-                Start a chat
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <p className="mt-3 text-[11px] text-body/60">
-                Replies during business hours: Mon–Sat, 9:00–18:00 EAT.
-              </p>
-            </>
-          )}
+          <p className="mt-7 text-[11px] text-body/60">
+            Replies during business hours: Mon–Sat, 9:00–18:00 EAT.
+          </p>
         </div>
 
         <div className="relative">

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reviews } from "@/components/home/reviews";
-import { TrustStrip } from "@/components/home/trust-strip";
 import { Why } from "@/components/home/why";
 import { PageHero } from "@/components/page-hero";
 import { ArrowRight } from "@/components/icons";
@@ -31,7 +30,6 @@ export default function AboutPage() {
         </Link>
       </PageHero>
       <Why />
-      <TrustStrip />
       <Reviews />
     </>
   );

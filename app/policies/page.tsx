@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Policies",
+export const metadata: Metadata = {
+  title: "Policies | Nice Soaps",
   description:
     "Privacy, terms, delivery and returns, and cookie policy for Nice Soaps, handmade soap in Nairobi, Kenya.",
+  alternates: { canonical: "/policies" },
 };
 
 const sections = [

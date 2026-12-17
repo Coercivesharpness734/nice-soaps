@@ -1,42 +1,28 @@
 "use client";
 
-import Link from "next/link";
 import { useCart } from "@/components/cart-context";
 import { SoapArt } from "@/components/soap-art";
-import { ArrowRight, Plus } from "@/components/icons";
+import { Plus } from "@/components/icons";
 import { formatPrice } from "@/lib/brand";
 import { products } from "@/lib/products";
 
 export function BestSellers({
   eyebrow = "Best sellers",
   title = "The bars people come back for.",
-  showViewAll = true,
 }: {
   eyebrow?: string;
   title?: string;
-  showViewAll?: boolean;
 } = {}) {
   const { add } = useCart();
 
   return (
     <section id="shop" className="border-b border-line py-16 sm:py-24" aria-labelledby="shop-title">
       <div className="shell">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-          <div>
-            <p className="eyebrow">{eyebrow}</p>
-            <h2 id="shop-title" className="mt-3 text-[32px] leading-[1.02] sm:text-[46px]">
-              {title}
-            </h2>
-          </div>
-          {showViewAll && (
-            <Link
-              href="/shop"
-              className="group inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-gold transition-colors hover:text-gold-hover"
-            >
-              View all soaps
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          )}
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id="shop-title" className="mt-3 text-[32px] leading-[1.02] sm:text-[46px]">
+            {title}
+          </h2>
         </div>
 
         <div className="mt-9 grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-5 md:grid-cols-3 lg:gap-x-6">

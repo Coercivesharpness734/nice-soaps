@@ -15,6 +15,8 @@ export function CustomOrders() {
         detail: {
           message:
             "I'd like a quote for a bulk order. Here's what I have in mind — quantity, date and any custom labels:",
+          reply:
+            "Thanks — I've got your brief. Share the quantity, date and any label or colour ideas, and we'll come back with a quote and lead time here.",
         },
       }),
     );

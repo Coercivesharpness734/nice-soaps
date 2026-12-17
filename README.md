@@ -1,12 +1,21 @@
 # Nice Soaps
 
-A mobile-first landing page for **Nice Soaps**, a handmade soap brand in Nairobi, Kenya.
+A mobile-first site for **Nice Soaps**, a handmade soap brand in Nairobi, Kenya.
 Black-and-gold, editorial layout, real cart drawer and an in-page chat panel.
 
 - **Tagline:** The Natural Touch
 - **Stack:** Next.js 15 (App Router) · React 19 · Tailwind CSS 3 · TypeScript
 - **Pages:** `/` (landing), `/shop`, `/training`, `/about`, `/contact`, `/policies`
-- **Navigation:** each header tab opens its own page; the landing page keeps the full editorial overview
+- **Navigation:** each header tab opens its own page. The home page is a focused hub, so each
+  section lives on one page instead of being repeated everywhere.
+
+| Page | Owns |
+| --- | --- |
+| `/` | Hero, trust strip, page directory, Gold Club, newsletter |
+| `/shop` | All six bars, shop-by-need tiles, collections, how it works |
+| `/training` | Class and course details with prices |
+| `/about` | The story, why Nice Soaps, reviews |
+| `/contact` | Workshop details, chat, custom & bulk orders, FAQ |
 
 ---
 

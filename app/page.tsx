@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { Academy } from "@/components/home/academy";
-import { BestSellers } from "@/components/home/best-sellers";
-import { ChatSection } from "@/components/home/chat-section";
-import { Collections } from "@/components/home/collections";
-import { CustomOrders } from "@/components/home/custom-orders";
-import { Faq } from "@/components/home/faq";
+import { Explore } from "@/components/home/explore";
 import { GoldClub } from "@/components/home/gold-club";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { Needs } from "@/components/home/needs";
 import { Newsletter } from "@/components/home/newsletter";
-import { Reviews } from "@/components/home/reviews";
 import { TrustStrip } from "@/components/home/trust-strip";
-import { Why } from "@/components/home/why";
 import { products } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -63,7 +54,7 @@ const productSchema = {
   brand: { "@type": "Brand", name: "Nice Soaps" },
   offers: {
     "@type": "Offer",
-    url: `${site}/#shop`,
+    url: `${site}/shop`,
     priceCurrency: "KES",
     price: hero.price.toString(),
     availability: "https://schema.org/InStock",
@@ -85,17 +76,8 @@ export default function HomePage() {
 
       <Hero />
       <TrustStrip />
-      <BestSellers />
-      <Why />
-      <Needs />
-      <Collections />
-      <Academy />
-      <HowItWorks />
-      <ChatSection />
+      <Explore />
       <GoldClub />
-      <Reviews />
-      <CustomOrders />
-      <Faq />
       <Newsletter />
     </>
   );

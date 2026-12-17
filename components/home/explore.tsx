@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { ArrowRight, Bag, Chat, Hand, Leaf } from "@/components/icons";
+
+const pages = [
+  {
+    href: "/shop",
+    icon: Bag,
+    title: "Shop",
+    copy: "Six handmade bars, two collections and gift-ready sets, with prices and notes for each bar.",
+    cta: "Shop the soaps",
+  },
+  {
+    href: "/training",
+    icon: Hand,
+    title: "Training",
+    copy: "Hands-on classes in Westlands, Nairobi or online, plus a self-paced recorded course.",
+    cta: "See classes & prices",
+  },
+  {
+    href: "/about",
+    icon: Leaf,
+    title: "About",
+    copy: "The slow way we make soap, the oils we choose and what customers say after using it.",
+    cta: "Read our story",
+  },
+  {
+    href: "/contact",
+    icon: Chat,
+    title: "Contact",
+    copy: "Questions about a bar, an order, a class or bulk orders? Chat on the site, WhatsApp or visit.",
+    cta: "Get in touch",
+  },
+];
+
+export function Explore() {
+  return (
+    <section id="explore" className="border-b border-line py-16 sm:py-24" aria-labelledby="explore-title">
+      <div className="shell">
+        <div className="max-w-[38rem]">
+          <p className="eyebrow">Explore Nice Soaps</p>
+          <h2
+            id="explore-title"
+            className="mt-3 text-balance text-[32px] leading-[1.02] sm:text-[44px]"
+          >
+            Find what you came for.
+          </h2>
+          <p className="mt-4 max-w-[48ch] text-[15px] leading-relaxed text-body/70">
+            Shop the bars, book a class, read how they&rsquo;re made, or get in touch — each has
+            its own page.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {pages.map(({ href, icon: Icon, title, copy, cta }) => (
+            <Link
+              key={href}
+              href={href}
+              className="card-surface group flex flex-col p-6 transition-colors duration-300 hover:border-gold/45 sm:p-7"
+            >
+              <span className="flex h-11 w-11 items-center justify-center border border-gold/25 text-gold transition-colors duration-300 group-hover:border-gold/60">
+                <Icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 font-serif text-[24px] leading-none text-ivory sm:text-[27px]">
+                {title}
+              </h3>
+              <p className="mt-3 flex-1 max-w-[44ch] text-[13.5px] leading-relaxed text-body/65">
+                {copy}
+              </p>
+              <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-[10.5px] uppercase tracking-[0.16em] text-gold">
+                {cta}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

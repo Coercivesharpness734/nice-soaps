@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BestSellers } from "@/components/home/best-sellers";
 import { Collections } from "@/components/home/collections";
-import { TrustStrip } from "@/components/home/trust-strip";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { Needs } from "@/components/home/needs";
 import { PageHero } from "@/components/page-hero";
 import { ArrowRight } from "@/components/icons";
 
@@ -30,9 +31,10 @@ export default function ShopPage() {
           <ArrowRight className="h-4 w-4" />
         </Link>
       </PageHero>
-      <TrustStrip />
-      <BestSellers eyebrow="All soaps" title="Find your bar." showViewAll={false} />
+      <BestSellers eyebrow="All soaps" title="Find your bar." />
+      <Needs />
       <Collections />
+      <HowItWorks />
     </>
   );
 }
