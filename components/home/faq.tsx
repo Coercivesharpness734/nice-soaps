@@ -16,8 +16,8 @@ export function Faq() {
             Good questions, short answers.
           </h2>
           <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-body/60">
-            Delivery, payment, ingredients, returns and training. If yours isn&rsquo;t here, ask us
-            in chat.
+            Ordering on WhatsApp, delivery areas, bulk discounts, order updates and training. If
+            yours isn&rsquo;t here, ask us in chat.
           </p>
         </div>
 

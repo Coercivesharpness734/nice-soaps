@@ -16,33 +16,43 @@ const initialMessages: Msg[] = [
   {
     id: 2,
     from: "shop",
-    text: "We reply here during business hours: Mon–Sat, 9:00–18:00 EAT.",
+    text: "We reply here during business hours: Mon–Sat, 9:00–18:00 EAT. You can also order directly on WhatsApp.",
     time: "Just now",
   },
 ];
 
 const quickReplies = [
-  "Which soap for dry skin?",
+  "Order on WhatsApp",
   "Where is my order?",
+  "Which soap for dry skin?",
   "Bulk order quote",
   "Soap-making classes",
 ];
 
 function replyFor(text: string): string {
   const t = text.toLowerCase();
-  if (t.includes("order") || t.includes("#") || t.includes("delivery"))
-    return "Share your order number, or the phone number you used, and I'll check it right here.";
+  if (t.includes("whatsapp") || t.includes("catalog"))
+    return `You can order directly through WhatsApp on ${brand.whatsappNumber}: ${brand.whatsappCatalog}. It's the easiest way to ask about products and get faster order processing.`;
+  if (
+    t.includes("where is my") ||
+    t.includes("my order") ||
+    t.includes("order number") ||
+    t.includes("track")
+  )
+    return "You'll receive order confirmations and updates by SMS or email. Share your order number, or the phone number you used, and I'll check it right here.";
+  if (t.includes("bulk") || t.includes("discount") || t.includes("minimum") || t.includes("moq") || t.includes("wedding") || t.includes("hotel") || t.includes("corporate"))
+    return "We welcome bulk orders and can offer competitive prices and special discounts depending on quantity. Minimum quantities may depend on the product and order requirements — tell me the product, quantity and delivery area, and I'll send a quote.";
+  if (t.includes("deliver") || t.includes("area") || t.includes("kikuyu") || t.includes("limuru") || t.includes("ruaka") || t.includes("kiambu"))
+    return "We aim to serve customers across Kenya, with delivery arranged by your location and order size. We currently deliver around Wangige, Limuru, Kikuyu, Kiambu, Ruaka and many nearby areas — the full list is in our FAQ.";
+  if (t.includes("class") || t.includes("course") || t.includes("training") || t.includes("learn") || t.includes("enrol"))
+    return "We offer professional soap-making and beauty-product manufacturing training. Our live classes run at the Westlands workshop in Nairobi or online, and the recorded course is self-paced. Tell me your level and I'll point you to the right one.";
   if (t.includes("dry") || t.includes("sensitive") || t.includes("skin"))
     return "For dry or sensitive skin, start with Goat Milk & Calendula. It's the gentlest bar we make. I can add one to your bag if you like.";
-  if (t.includes("bulk") || t.includes("wedding") || t.includes("hotel") || t.includes("corporate"))
-    return "Happy to help with bulk. Tell me the quantity, the date and whether you'd like custom labels, and I'll send a quote.";
-  if (t.includes("class") || t.includes("course") || t.includes("training") || t.includes("learn"))
-    return "Our live classes run at the Westlands workshop in Nairobi or online, and the recorded course is self-paced. Tell me your level and I'll point you to the right one.";
   if (t.includes("price") || t.includes("cost") || t.includes("how much"))
     return "Bars start at KES 1,200. Gift sets and classes are priced on the page — I can also put a bundle together for you.";
   if (t.includes("gift"))
     return "Gift sets come wrapped with a hand-written note. Tell me the occasion and I'll help you choose.";
-  return "Got it — I'll come back to you here. If we're away from the desk, we'll also email you so you're not left waiting.";
+  return "Got it — I'll come back to you here. If we're away from the desk, we'll follow up by email so you're not left waiting.";
 }
 
 function stamp() {
@@ -90,7 +100,7 @@ export function ChatWidget() {
         const message = detail.message.slice(0, 800);
         const reply = (
           detail.reply ??
-          "Thank you — I have your order here. The team will confirm delivery and send a secure M-Pesa or card link in this thread."
+          "Thank you — I have your order here. The team will confirm availability, delivery and payment details in this thread."
         ).slice(0, 800);
         setMessages((m) => [
           ...m,
@@ -261,7 +271,15 @@ export function ChatWidget() {
           </form>
 
           <p className="border-t border-line bg-[#101010] px-4 py-2 text-center text-[10px] leading-snug text-body/60">
-            No WhatsApp needed. Order updates land in this thread.
+            Order updates by SMS or email.{" "}
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold underline-offset-2 hover:underline"
+            >
+              Order on WhatsApp
+            </a>
           </p>
         </div>
       )}

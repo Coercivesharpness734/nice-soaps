@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { brand } from "@/lib/brand";
+import { delivery } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "Policies | Nice Soaps",
@@ -7,6 +9,8 @@ export const metadata: Metadata = {
     "Privacy, terms, delivery and returns, and cookie policy for Nice Soaps, handmade soap in Nairobi, Kenya.",
   alternates: { canonical: "/policies" },
 };
+
+const lastUpdated = "23 December 2026";
 
 const sections = [
   { id: "privacy", label: "Privacy" },
@@ -21,12 +25,8 @@ export default function PoliciesPage() {
       <p className="eyebrow">Nice Soaps</p>
       <h1 className="mt-3 text-[38px] leading-[1.02] sm:text-[52px]">Policies, in plain English.</h1>
       <p className="mt-4 max-w-[60ch] text-[14.5px] leading-relaxed text-body/60">
-        Last updated: [DATE]. These pages explain how we handle your information, orders and
+        Last updated: {lastUpdated}. These pages explain how we handle your information, orders and
         deliveries in line with Kenya&rsquo;s Data Protection Act, 2019.
-      </p>
-      <p className="mt-4 border border-gold/25 bg-[#141210] px-4 py-3 text-[12px] leading-relaxed text-body/60">
-        [PLACEHOLDER] This is sample policy copy for the build. Have it reviewed by a Kenyan lawyer
-        and add your registered company details before launch.
       </p>
 
       <nav aria-label="Policies" className="mt-8 flex flex-wrap gap-2">
@@ -48,15 +48,13 @@ export default function PoliciesPage() {
           </h2>
           <div className="mt-4 space-y-4 text-[14.5px] leading-[1.75] text-body/70">
             <p>
-              We collect what we need to sell you soap and teach you how to make it: your name,
-              phone number, email address, delivery address, order history and messages you send us.
-              We do not collect card numbers — card payments are handled by our payment provider,
-              and M-Pesa payments are confirmed by Safaricom.
+              We collect the details we need to process your order and answer your messages: your
+              name, phone number, email address, delivery address and order details.
             </p>
             <p>
-              We use your details to take payment, deliver your order, send order updates, answer
-              your messages, and (only with your consent) send occasional product and class emails.
-              You can withdraw consent at any time.
+              We use your details to confirm and deliver your order, send order confirmations and
+              updates by SMS or email, answer your questions, and (only with your consent) send
+              occasional product and class updates. You can withdraw consent at any time.
             </p>
             <p>
               We keep order records for as long as tax and accounting rules require. You can ask us
@@ -65,11 +63,20 @@ export default function PoliciesPage() {
               of the Data Protection Commissioner.
             </p>
             <p>
-              We share data only with providers who help us run the shop — hosting, payments, email
-              and SMS delivery — and only what they need. We do not sell your data.
+              We share data only with providers who help us run the shop — hosting, communications
+              and delivery — and only what they need. We do not sell your data.
             </p>
             <p>
-              Questions or requests: {`[EMAIL ADDRESS]`}. We aim to respond within 7 days.
+              Questions or requests: message us on WhatsApp at{" "}
+              <a
+                href={brand.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-gold"
+              >
+                {brand.whatsappNumber}
+              </a>
+              . We aim to respond within 7 days.
             </p>
           </div>
         </section>
@@ -80,14 +87,15 @@ export default function PoliciesPage() {
           </h2>
           <div className="mt-4 space-y-4 text-[14.5px] leading-[1.75] text-body/70">
             <p>
-              Prices are shown in Kenyan shillings (KES) and include VAT where applicable. Delivery
-              is charged separately and shown before payment. We may change prices, but never after
+              Prices are shown in Kenyan shillings (KES). Delivery arrangements and any applicable
+              charges are confirmed with you before payment. We may change prices, but never after
               you have paid for an order.
             </p>
             <p>
-              An order is confirmed when payment is confirmed by M-Pesa or our card provider, not
-              when you tap pay. If a bar sells out before payment, we will cancel and refund that
-              line in full.
+              An order is confirmed once we have confirmed availability and payment with you on
+              WhatsApp or in chat — not when you send your bag. If an item sells out before
+              confirmation, we will let you know and suggest an alternative or refund that item in
+              full.
             </p>
             <p>
               Handmade soap varies slightly in colour, weight and scent between batches. That is
@@ -109,38 +117,34 @@ export default function PoliciesPage() {
           </h2>
           <div className="mt-4 space-y-4 text-[14.5px] leading-[1.75] text-body/70">
             <p>
-              Nairobi orders usually arrive in 1–2 working days. The rest of Kenya takes 2–4
-              working days. Delivery fees depend on your zone and are shown at checkout. Collection
-              from the Nairobi workshop is free by appointment.
+              {delivery.intro} Areas we currently deliver to (and their surroundings):{" "}
+              {delivery.areas.join(", ")}.
             </p>
             <p>
-              You will get an SMS and an email when your order is paid, packed and out for delivery.
-              Rider details appear in your messages when the order leaves the workshop.
+              We send order confirmations and updates through SMS or email so you stay informed
+              about your purchases and delivery arrangements.
             </p>
             <p>
               Unused, unopened bars can be returned within 14 days for a refund, minus delivery.
               For hygiene reasons we cannot accept opened soap unless it is faulty. Refunds go back
               to the original payment method.
             </p>
-            <p className="text-body/60">
-              [PLACEHOLDER] Confirm your delivery zones, fees and return window before launch.
-            </p>
           </div>
         </section>
 
         <section id="cookies" aria-labelledby="cookies-title" className="scroll-mt-28">
           <h2 id="cookies-title" className="text-[27px] sm:text-[32px]">
-            Cookies
+            Cookies &amp; browser storage
           </h2>
           <div className="mt-4 space-y-4 text-[14.5px] leading-[1.75] text-body/70">
             <p>
-              We use essential cookies to keep your cart, sign-in and security working. With your
-              consent, we may also use analytics cookies to understand which pages help people find
-              the right bar. You can change your choice at any time.
+              This site stores your bag in your browser&rsquo;s local storage so it is still there
+              when you return. That storage is essential for the cart to work.
             </p>
             <p>
-              We do not use advertising cookies or sell cookie data. Blocking essential cookies may
-              stop the cart from working.
+              We do not use advertising cookies or sell cookie data. If we add analytics or other
+              non-essential cookies later, we will ask for your consent first. Clearing your
+              browser storage will empty your bag.
             </p>
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { Bag, Card, Truck } from "@/components/icons";
+import { Bag, Truck, Whatsapp } from "@/components/icons";
 
 const steps = [
   {
@@ -8,16 +8,16 @@ const steps = [
     copy: "Pick by skin need, scent or collection. Add a gift note if it's for someone else.",
   },
   {
-    icon: Card,
+    icon: Whatsapp,
     number: "02",
-    title: "Pay securely",
-    copy: "M-Pesa or card. We confirm the payment with the provider before your order moves.",
+    title: "Order on WhatsApp",
+    copy: "Tap Order on WhatsApp from your bag, or send your list in chat. We confirm availability and delivery with you.",
   },
   {
     icon: Truck,
     number: "03",
     title: "Get it delivered",
-    copy: "Nairobi in 1–2 days, countrywide in 2–4. Every status update lands in your messages.",
+    copy: "We arrange delivery across Kenya by your location and order size. Order confirmations and updates come by SMS or email.",
   },
 ];
 
@@ -47,7 +47,7 @@ export function HowItWorks() {
                 </span>
               </div>
               <h3 className="mt-4 font-serif text-[21px] leading-snug text-ivory">{title}</h3>
-              <p className="mt-2 max-w-[34ch] text-[13.5px] leading-relaxed text-body/60">
+              <p className="mt-2 max-w-[36ch] text-[13.5px] leading-relaxed text-body/60">
                 {copy}
               </p>
               {i < steps.length - 1 && (

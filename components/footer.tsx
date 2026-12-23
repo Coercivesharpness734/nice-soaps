@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand-lockup";
-import { Instagram, Music, Whatsapp } from "@/components/icons";
+import { Whatsapp } from "@/components/icons";
 import { brand } from "@/lib/brand";
+import { delivery } from "@/lib/profile";
 
 const columns = [
   {
@@ -39,6 +40,8 @@ const policyLinks = [
   { label: "Cookies", href: "/policies#cookies" },
 ];
 
+const highlights = ["Order on WhatsApp", "Bulk orders welcome", "Delivery across Kenya"];
+
 export function Footer() {
   return (
     <footer className="border-t border-line bg-[#0e0e0e]">
@@ -47,50 +50,54 @@ export function Footer() {
           <div>
             <BrandLockup />
             <p className="mt-5 max-w-[38ch] text-[13.5px] leading-relaxed text-body/60">
-              Handmade soap and soap-making classes in Nairobi, Kenya.
+              Handmade soap and soap-making training in Nairobi, Kenya. Order on WhatsApp; delivery
+              is arranged across Kenya.
             </p>
-            <div className="mt-6 flex items-center gap-2.5">
-              <a
-                href={brand.social.instagram}
-                aria-label="Nice Soaps on Instagram"
-                className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href={brand.social.tiktok}
-                aria-label="Nice Soaps on TikTok"
-                className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
-              >
-                <Music className="h-4 w-4" />
-              </a>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <a
                 href={brand.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with Nice Soaps on WhatsApp"
-                className="flex h-11 w-11 items-center justify-center border border-line text-body/60 transition-colors hover:border-gold/50 hover:text-gold"
+                className="inline-flex min-h-11 items-center gap-2 border border-line px-4 text-[12.5px] text-body/70 transition-colors hover:border-gold/50 hover:text-gold"
               >
                 <Whatsapp className="h-4 w-4" />
+                {brand.whatsappNumber}
+              </a>
+              <a
+                href={brand.whatsappCatalog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center border border-line px-4 text-[12.5px] text-body/70 transition-colors hover:border-gold/50 hover:text-gold"
+              >
+                WhatsApp catalogue
               </a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-gold/80">Visit</p>
-              <address className="mt-3 space-y-2 text-[13px] not-italic leading-relaxed text-body/60">
-                <p>{brand.address}</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold/80">
+                Order &amp; updates
+              </p>
+              <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-body/60">
+                <p>Order confirmations and updates by SMS or email.</p>
                 <p>{brand.hours}</p>
-                <p className="text-body/60">Workshop visits by appointment.</p>
-              </address>
+                <p>Delivery arrangements depend on your location and order size.</p>
+              </div>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-gold/80">Talk</p>
-              <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-body/60">
-                <p>{brand.phone}</p>
-                <p>{brand.email}</p>
-              </div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold/80">
+                Delivery areas
+              </p>
+              <p className="mt-3 text-[13px] leading-relaxed text-body/60">
+                {delivery.featured.join(", ")} and surrounding areas.
+              </p>
+              <Link
+                href="/policies#delivery"
+                className="link-gold mt-1 inline-flex min-h-11 items-center text-[12.5px]"
+              >
+                See all delivery areas
+              </Link>
             </div>
           </div>
         </div>
@@ -116,12 +123,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-line py-5">
-          {["M-Pesa", "Visa", "Mastercard"].map((method) => (
+          {highlights.map((item) => (
             <span
-              key={method}
+              key={item}
               className="border border-line px-2.5 py-1 text-[10px] tracking-[0.04em] text-body/60"
             >
-              {method}
+              {item}
             </span>
           ))}
         </div>

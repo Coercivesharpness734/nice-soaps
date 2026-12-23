@@ -23,8 +23,8 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-[46ch] text-pretty text-[16px] leading-relaxed text-body/85 sm:text-[17px]">
-            Natural oils, shea butter and botanicals, cut by hand — for skin that wants less, not
-            more.
+            Natural ingredients and a variety of formulations, made in small batches with a golden
+            touch.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

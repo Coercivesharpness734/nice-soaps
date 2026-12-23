@@ -12,10 +12,10 @@ Black-and-gold, editorial layout, real cart drawer and an in-page chat panel.
 | Page | Owns |
 | --- | --- |
 | `/` | Hero, trust strip, page directory, Gold Club, newsletter |
-| `/shop` | All six bars, shop-by-need tiles, collections, how it works |
+| `/shop` | All six featured bars, shop-by-need tiles, collections, wider manufacturing range, how it works |
 | `/training` | Class and course details with prices |
-| `/about` | The story, why Nice Soaps, reviews |
-| `/contact` | Workshop details, chat, custom & bulk orders, FAQ |
+| `/about` | Business profile, vision and mission, who we serve, reviews |
+| `/contact` | WhatsApp ordering, delivery and order updates, chat, custom & bulk orders, FAQ |
 
 ---
 
@@ -43,7 +43,8 @@ Almost all content lives in two files. Edit once, it updates everywhere.
 
 | What | File |
 | --- | --- |
-| Brand name, tagline, city, phone, email, address, hours, WhatsApp, Instagram, TikTok | `lib/brand.ts` |
+| Brand name, tagline, city, hours, WhatsApp number, WhatsApp catalogue link | `lib/brand.ts` |
+| Business profile: values, about copy, vision, mission, manufacturing range, who we serve, delivery areas | `lib/profile.ts` |
 | Products, prices, scents, badges, ingredients, stock status | `lib/products.ts` |
 | Skin-need tiles ("Sensitive skin", etc.) | `lib/products.ts` → `needs` |
 | Collection cards | `lib/products.ts` → `collections` |
@@ -91,9 +92,15 @@ A 1200×630 Open Graph image lives at `public/images/og.jpg` (the metadata point
 
 ### Contact details
 
-`lib/brand.ts` ships with literal placeholders — `[PHONE NUMBER]`, `[EMAIL ADDRESS]`,
-`[WORKSHOP ADDRESS]`, and a `wa.me/254700000000` WhatsApp link. Replace them before launch.
-The footer prints them as text (not `tel:` / `mailto:` links) until real values exist.
+WhatsApp ordering comes from the Nice Soaps Business Profile and FAQ:
+
+- WhatsApp orders: `https://wa.me/254703535552` (`+254 703 535552`)
+- WhatsApp product catalogue: `https://wa.me/c/254703535552`
+
+A separate phone number, email address, physical workshop address and social profiles were not
+provided, so the site does not show them. Add them to `lib/brand.ts` and the header, footer and
+contact page if they become available. The delivery areas and FAQ answers live in `lib/profile.ts`
+and `lib/products.ts`.
 
 The production domain is set in two places:
 
@@ -108,10 +115,12 @@ Change both to the live domain so canonical URLs, Open Graph tags and schema are
 
 Search for `PLACEHOLDER` in the codebase. The main ones:
 
-- Prices, class times and schedules, review names and quotes
-- Phone, email, workshop address, WhatsApp number, social links
+- Product names, prices and ingredients, and the six featured bars
+- Class prices, times, schedules and locations
+- Review names and quotes
 - Policy text (have it reviewed by a Kenyan lawyer, Kenya Data Protection Act 2019)
-- `price` and `sku` in the Product JSON-LD are sample values
+- `price`, `sku` and `site` in the Product / LocalBusiness JSON-LD
+- Production domain (`nicesoaps.co.ke`)
 
 No awards, certifications, customer counts or medical claims are made anywhere on the page.
 
@@ -119,19 +128,21 @@ No awards, certifications, customer counts or medical claims are made anywhere o
 
 ## Cart and chat
 
-- **Cart** is a real `localStorage` drawer (`nice-soaps.cart.v1`). "Send order in chat" opens the
-  chat widget with the order summary pre-filled; the actual M-Pesa / card link is promised in chat.
-  There is no checkout route yet.
-- **Chat** is a client-side demo (`components/chat-widget.tsx`) with canned replies and quick
-  replies. Open it from the header, the floating button, the chat section, or the FAQ.
-  Trigger it programmatically with:
+- **Cart** is a real `localStorage` drawer (`nice-soaps.cart.v1`). "Order on WhatsApp" opens the
+  WhatsApp chat with the order summary pre-filled; "Send order in chat" opens the chat widget with
+  the same summary. There is no online checkout or payment step on the site — availability,
+  delivery and payment are confirmed in WhatsApp or chat.
+- **Chat** is a client-side demo (`components/chat-widget.tsx`) with quick replies and replies
+  based on the business profile. Open it from the header, the floating button, the chat section,
+  or the FAQ. Trigger it programmatically with:
 
   ```ts
   window.dispatchEvent(new CustomEvent("nice-soaps:chat-open", { detail: { message: "…" } }));
   ```
 
   `message` is sent on the visitor's behalf and answered as an order. Add `reply: "…"` to send a
-  prompt that expects a different canned response (used by the class "Enrol" buttons).
+  prompt that expects a different canned response (used by the class "Enrol" buttons and the
+  bulk quote button).
 
   Wire the submit handler to your backend or a support tool before launch.
 

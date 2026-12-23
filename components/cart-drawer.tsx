@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useCart } from "@/components/cart-context";
 import { SoapArt } from "@/components/soap-art";
-import { Bag, Chat, Close, Lock, Minus, Plus } from "@/components/icons";
-import { formatPrice } from "@/lib/brand";
+import { Bag, Chat, Close, Minus, Plus, Whatsapp } from "@/components/icons";
+import { formatPrice, whatsappOrderUrl } from "@/lib/brand";
 
 export function CartDrawer() {
   const { lines, count, subtotal, isOpen, closeCart, setQty, remove } = useCart();
@@ -27,16 +27,19 @@ export function CartDrawer() {
 
   if (!isOpen) return null;
 
+  const orderLines = lines
+    .map((line) => `• ${line.qty} × ${line.name} (${line.variantLabel}) — ${formatPrice(line.price * line.qty)}`)
+    .join("\n");
+  const orderSummary = `I'd like to order:\n${orderLines}\nSubtotal: ${formatPrice(subtotal)}`;
+  const whatsappHref = whatsappOrderUrl(
+    `Hello Nice Soaps, ${orderSummary}\nPlease confirm availability, delivery and payment.`,
+  );
+
   const sendOrderToChat = () => {
-    const orderLines = lines
-      .map((line) => `• ${line.qty} × ${line.name} (${line.variantLabel}) — ${formatPrice(line.price * line.qty)}`)
-      .join("\n");
     closeCart();
     window.dispatchEvent(
       new CustomEvent("nice-soaps:chat-open", {
-        detail: {
-          message: `I'd like to order:\n${orderLines}\nSubtotal: ${formatPrice(subtotal)}`,
-        },
+        detail: { message: orderSummary },
       }),
     );
   };
@@ -148,16 +151,26 @@ export function CartDrawer() {
               <span className="text-body">Subtotal</span>
               <span className="font-serif text-[22px] text-ivory">{formatPrice(subtotal)}</span>
             </div>
-            <p className="mt-1 text-[12px] text-body/60">
-              Delivery is calculated before payment.
+            <p className="mt-1 text-[12px] leading-relaxed text-body/60">
+              Delivery is arranged by location and order size. We&rsquo;ll confirm it with you.
             </p>
-            <button onClick={sendOrderToChat} className="btn btn-gold mt-4 w-full">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeCart}
+              className="btn btn-gold mt-4 w-full"
+            >
+              <Whatsapp className="h-4 w-4" />
+              Order on WhatsApp
+            </a>
+            <button onClick={sendOrderToChat} className="btn btn-outline mt-2.5 w-full">
               <Chat className="h-4 w-4" />
               Send order in chat
             </button>
-            <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-body/60">
-              <Lock className="h-3.5 w-3.5" />
-              M-Pesa or card — we&rsquo;ll reply with a secure link.
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-body/60">
+              No payment is taken here. We&rsquo;ll confirm availability, delivery and payment with
+              you.
             </p>
             <button
               onClick={closeCart}

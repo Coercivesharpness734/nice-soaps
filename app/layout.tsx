@@ -28,13 +28,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Nice Soaps | Handmade Soap in Kenya",
   description:
-    "Handmade soap and soap-making classes in Nairobi, Kenya. Natural oils, shea butter and botanicals, made in small batches. Pay with M-Pesa or card, delivered across Kenya.",
+    "Handmade soap and soap-making training in Nairobi, Kenya. Natural ingredients, small batches. Order on WhatsApp; delivery arranged across Kenya.",
   keywords: [
     "handmade soap Kenya",
     "handmade soap Nairobi",
+    "soap making training Kenya",
     "soap making classes Nairobi",
-    "M-Pesa soap shop",
-    "black soap Kenya",
+    "WhatsApp soap orders Kenya",
+    "natural soap Kenya",
     "Nice Soaps handmade soap",
   ],
   alternates: { canonical: "/" },
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Nice Soaps",
     title: "Nice Soaps | Handmade Soap in Kenya",
     description:
-      "Handmade soap with a natural touch. Natural ingredients, small batches, soap-making classes. Nairobi, Kenya.",
+      "Handmade soap with a natural touch. Natural ingredients, small batches, and training for aspiring makers. Nairobi, Kenya. Order on WhatsApp.",
     images: [
       {
         url: "/images/og.jpg",
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nice Soaps | Handmade Soap in Kenya",
-    description: "Handmade soap with a natural touch. Nairobi, Kenya.",
+    description: "Handmade soap with a natural touch. Nairobi, Kenya. Order on WhatsApp.",
     images: ["/images/og.jpg"],
   },
   robots: { index: true, follow: true },

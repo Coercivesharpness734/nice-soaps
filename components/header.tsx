@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLockup } from "@/components/brand-lockup";
 import { useCart } from "@/components/cart-context";
-import { ArrowRight, Bag, Chat, Close, MapPin, Menu } from "@/components/icons";
+import { ArrowRight, Bag, Chat, Close, Menu, Whatsapp } from "@/components/icons";
 import { brand } from "@/lib/brand";
 import { navLinks } from "@/lib/products";
 
@@ -165,13 +165,18 @@ export function Header() {
               Chat with us
             </button>
 
-            <div className="mt-9 space-y-3 text-[13px] text-body/70">
-              <p className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold/80" />
-                {brand.address}
-              </p>
+            <div className="mt-9 space-y-3 text-[13px] leading-relaxed text-body/70">
+              <a
+                href={brand.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-3 text-gold"
+              >
+                <Whatsapp className="h-4 w-4 shrink-0" />
+                Order on WhatsApp · {brand.whatsappNumber}
+              </a>
+              <p>Delivery is arranged across Kenya by your location and order size.</p>
               <p>{brand.hours}</p>
-              <p>{brand.email}</p>
             </div>
           </nav>
         </div>

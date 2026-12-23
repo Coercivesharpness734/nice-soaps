@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Gem } from "@/components/icons";
+import { ArrowRight, Gem, Whatsapp } from "@/components/icons";
+import { brand } from "@/lib/brand";
 
 const uses = [
-  { label: "Weddings", note: "Favours and welcome baskets" },
-  { label: "Hotels & lodges", note: "Guest rooms, repeat orders" },
-  { label: "Corporate gifts", note: "Custom labels and boxes" },
+  { label: "Shops and wholesalers", note: "Retail stock and bulk quantities" },
+  { label: "Hotels, salons and spas", note: "Guest rooms, treatment rooms and repeat orders" },
+  { label: "Weddings and corporate gifts", note: "Favours, welcome baskets and custom labels" },
 ];
 
 export function CustomOrders() {
@@ -14,9 +15,9 @@ export function CustomOrders() {
       new CustomEvent("nice-soaps:chat-open", {
         detail: {
           message:
-            "I'd like a quote for a bulk order. Here's what I have in mind — quantity, date and any custom labels:",
+            "I'd like a quote for a bulk order. Here's what I have in mind — product, quantity, delivery area and date:",
           reply:
-            "Thanks — I've got your brief. Share the quantity, date and any label or colour ideas, and we'll come back with a quote and lead time here.",
+            "Thanks — I've got your brief. We welcome bulk orders and can offer competitive prices and special discounts depending on quantity. Share the product, quantity, delivery area and date, and we'll send your quote.",
         },
       }),
     );
@@ -42,16 +43,30 @@ export function CustomOrders() {
               Soap for the whole guest list.
             </h2>
             <p className="mt-4 max-w-[46ch] text-[14.5px] leading-relaxed text-body/65">
-              Weddings, hotels and corporate gifts — the same soap, made to your colours, scent and
-              label. We&rsquo;ll quote by quantity and date, then keep the whole order in one chat.
+              We welcome bulk orders for shops, wholesalers, hotels, salons, spas, weddings and
+              corporate gifts. Competitive prices and special discounts depend on the quantity
+              ordered — tell us what you need and we&rsquo;ll quote.
             </p>
             <button onClick={requestQuote} className="btn btn-gold mt-7 w-full sm:w-auto">
               Request a quote
               <ArrowRight className="h-4 w-4" />
             </button>
-            <p className="mt-3 flex items-center gap-2 text-[11px] text-body/60">
-              <Gem className="h-3 w-3 text-gold/80" />
-              Minimum quantities apply. We&rsquo;ll confirm lead time with your quote.
+            <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-body/60">
+              <Gem className="mt-0.5 h-3 w-3 shrink-0 text-gold/80" />
+              Minimum quantities may depend on the product and order requirements.
+            </p>
+            <p className="mt-2 text-[11px] leading-relaxed text-body/60">
+              Prefer WhatsApp?{" "}
+              <a
+                href={brand.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-gold inline-flex items-center gap-1"
+              >
+                <Whatsapp className="h-3 w-3" />
+                Send your bulk request there
+              </a>
+              .
             </p>
           </div>
 

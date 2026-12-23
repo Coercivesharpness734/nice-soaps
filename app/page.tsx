@@ -9,7 +9,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Nice Soaps | Handmade Soap in Kenya",
   description:
-    "Handmade soap with a natural touch. Natural oils and botanicals, made in small batches in Nairobi. Shop soaps, gift sets and soap-making classes. M-Pesa and card accepted.",
+    "Handmade soap with a natural touch. Natural ingredients and a variety of formulations, made in small batches in Nairobi. Shop soaps, gift sets and soap-making training. Order on WhatsApp.",
 };
 
 const site = "https://nicesoaps.co.ke"; // [PLACEHOLDER] production domain
@@ -20,18 +20,16 @@ const localBusiness = {
   "@type": "LocalBusiness",
   name: "Nice Soaps",
   description:
-    "Handmade soap and soap-making classes in Nairobi, Kenya. Natural oils, shea butter and botanicals, made in small batches.",
+    "Handmade soap, personal-care products and soap-making training in Nairobi, Kenya. Natural ingredients, small batches. Order on WhatsApp; delivery arranged across Kenya.",
   url: site,
   image: `${site}/images/og.jpg`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "[WORKSHOP ADDRESS]", // [PLACEHOLDER]
     addressLocality: "Nairobi",
     addressCountry: "KE",
   },
   areaServed: "Kenya",
   currenciesAccepted: "KES",
-  paymentAccepted: "M-Pesa, Credit Card, Debit Card",
   priceRange: "KES 1,200–1,400",
   openingHoursSpecification: [
     {

@@ -1,4 +1,5 @@
-import { Check, Gem } from "@/components/icons";
+import { Check, Gem, Whatsapp } from "@/components/icons";
+import { brand } from "@/lib/brand";
 
 const bullets = [
   "Product advice before you buy",
@@ -19,8 +20,8 @@ export function ChatSection() {
             Questions? Ask us right here.
           </h2>
           <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-body/70">
-            Message us on the site about a bar, an order, a gift or a class. No WhatsApp, no lost
-            threads — the conversation stays with your order.
+            Message us on the site about a bar, an order, a gift or a class — or order directly
+            through WhatsApp. The conversation stays with your order.
           </p>
 
           <ul className="mt-6 space-y-2.5">
@@ -32,8 +33,18 @@ export function ChatSection() {
             ))}
           </ul>
 
-          <p className="mt-7 text-[11px] text-body/60">
-            Replies during business hours: Mon–Sat, 9:00–18:00 EAT.
+          <p className="mt-7 max-w-[46ch] text-[11px] leading-relaxed text-body/60">
+            Replies during business hours: {brand.hours}. Prefer WhatsApp?{" "}
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-gold inline-flex items-center gap-1"
+            >
+              <Whatsapp className="h-3 w-3" />
+              Order on WhatsApp
+            </a>
+            . Order confirmations and updates follow by SMS or email.
           </p>
         </div>
 

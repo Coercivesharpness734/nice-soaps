@@ -10,7 +10,7 @@ import { courses } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Soap-Making Classes in Nairobi | Nice Soaps",
   description:
-    "Soap-making classes with Nice Soaps in Westlands, Nairobi or online: a one-day beginner class, a half-day milk and colour class, and a 12-lesson recorded course.",
+    "Soap-making training with Nice Soaps in Westlands, Nairobi or online: a one-day beginner class, a half-day milk and colour class, and a 12-lesson recorded course, plus entrepreneurial skills for aspiring makers.",
   alternates: { canonical: "/training" },
 };
 
@@ -68,7 +68,8 @@ export default function TrainingPage() {
               <p className="mt-4 max-w-[48ch] text-[15px] leading-relaxed text-body/70">
                 Join a hands-on class at the workshop or online, or work through the recorded
                 course at your own pace. Every option starts with lye safety and ends with soap
-                you made yourself.
+                you made yourself — part of the professional training that helps aspiring
+                entrepreneurs establish their own soap and beauty-product businesses.
               </p>
 
               <ul className="mt-6 space-y-2.5">
@@ -152,7 +153,7 @@ export default function TrainingPage() {
 
           <p className="mt-6 max-w-[64ch] text-[12px] leading-relaxed text-body/60">
             Live classes run monthly on Saturdays; the next available date is confirmed in chat
-            when you enrol. Class fees are paid by M-Pesa or card.
+            when you enrol. Payment details are confirmed with you when you enrol.
           </p>
         </div>
       </section>

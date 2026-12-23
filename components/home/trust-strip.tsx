@@ -1,10 +1,10 @@
-import { Card, Hand, Leaf, Truck } from "@/components/icons";
+import { Gem, Leaf, Truck, Whatsapp } from "@/components/icons";
 
 const points = [
-  { icon: Leaf, title: "Natural ingredients", note: "Oils, shea, botanicals" },
-  { icon: Hand, title: "Handmade, in batches", note: "Cut and wrapped by hand" },
-  { icon: Card, title: "M-Pesa and card", note: "Secure checkout" },
-  { icon: Truck, title: "Fast delivery", note: "Nairobi and countrywide" },
+  { icon: Leaf, title: "Natural ingredients", note: "A variety of formulations" },
+  { icon: Whatsapp, title: "Order on WhatsApp", note: "Faster order processing" },
+  { icon: Gem, title: "Bulk orders welcome", note: "Discounts depend on quantity" },
+  { icon: Truck, title: "Delivery across Kenya", note: "By location and order size" },
 ];
 
 export function TrustStrip() {

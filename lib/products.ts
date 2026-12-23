@@ -1,3 +1,6 @@
+import { brand } from "@/lib/brand";
+import { delivery } from "@/lib/profile";
+
 export type ArtVariant =
   | "charcoal"
   | "honey"
@@ -245,26 +248,40 @@ export const reviews = [
   },
 ] as const;
 
+const deliveryAreasText = delivery.areas.join(", ");
+
 export const faqs = [
   {
-    q: "How long does delivery take?",
-    a: "Nairobi usually takes 1–2 working days. The rest of Kenya takes 2–4 working days. You'll get an SMS and an email each time your order moves.",
+    q: "How do I place an order?",
+    a: `Order directly through WhatsApp on ${brand.whatsappNumber} — it's the easiest way to ask about products and get faster order processing. You can also add items to your bag on this site and tap Order on WhatsApp or Send order in chat.`,
   },
   {
-    q: "How can I pay?",
-    a: "M-Pesa or card at checkout. Payments are confirmed by the provider before your order is marked paid — we never see or store your card number.",
+    q: "Do you offer discounts for bulk purchases?",
+    a: "Yes. We welcome bulk orders and are open to offering competitive prices and special discounts depending on the quantity ordered. Tell us the product, quantity and delivery area and we'll send you a quote.",
   },
   {
-    q: "Will it suit sensitive skin?",
-    a: "Our unscented oat and goat milk bars are the gentlest place to start. If you're unsure, message us with what your skin does and we'll point you to one bar.",
+    q: "Do you have minimum order quantities?",
+    a: "We welcome both individual and bulk orders. Minimum quantities may depend on the particular product and order requirements — ask us and we'll confirm what applies to your order.",
   },
   {
-    q: "Can I return an order?",
-    a: "Unused, unopened bars can be returned within 14 days. If a bar arrives damaged, message us a photo and we'll replace it. See delivery and returns for the full policy.",
+    q: "Do you deliver, and which areas do you cover?",
+    a: `We aim to serve customers across Kenya. Delivery arrangements can be made depending on your location and order size. Areas we currently deliver to (and their surroundings): ${deliveryAreasText}. Ask us if your area is not listed and we'll confirm.`,
+  },
+  {
+    q: "Will I receive order confirmations and updates?",
+    a: "Yes. We send order confirmations and updates through SMS or email to keep you informed about your purchases and delivery arrangements.",
+  },
+  {
+    q: "Do you have product photographs?",
+    a: "Yes — we have product photographs and promotional images, and we are working towards maintaining a professional product catalogue for marketing and online sales. You can also browse current products on our WhatsApp catalogue.",
   },
   {
     q: "How does the training work?",
-    a: "Live classes run at the Westlands workshop in Nairobi or online, and recorded courses are self-paced. Access opens after payment, and you can message the instructor inside each lesson.",
+    a: "We offer professional soap-making and beauty-product manufacturing training that helps aspiring entrepreneurs establish their own businesses. Our current classes are listed on the Training page, or message us and we'll help you choose.",
+  },
+  {
+    q: "Can I return an order?",
+    a: "Unused, unopened bars can be returned within 14 days. If a bar arrives damaged, send us a photo and we'll replace it. See our delivery and returns policy for the full details.",
   },
 ] as const;
 
