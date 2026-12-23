@@ -54,7 +54,7 @@ export function Header() {
             <BrandLockup />
           </div>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex xl:gap-9">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (

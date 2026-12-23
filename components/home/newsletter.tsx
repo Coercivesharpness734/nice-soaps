@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check } from "@/components/icons";
 
@@ -107,9 +108,9 @@ export function Newsletter() {
                 >
                   I agree to receive occasional emails about products and classes, and I&rsquo;ve
                   read the{" "}
-                  <a href="/policies#privacy" className="link-gold">
+                  <Link href="/policies/privacy" className="link-gold">
                     privacy policy
-                  </a>
+                  </Link>
                   . Unsubscribe anytime.
                 </label>
               </div>

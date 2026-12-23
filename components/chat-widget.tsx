@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Chat, Close, Gem, Send } from "@/components/icons";
+import { Chat, Close, Gem, Send, Whatsapp } from "@/components/icons";
 import { brand } from "@/lib/brand";
 
 type Msg = { id: number; from: "shop" | "me"; text: string; time: string };
@@ -43,13 +43,13 @@ function replyFor(text: string): string {
   if (t.includes("bulk") || t.includes("discount") || t.includes("minimum") || t.includes("moq") || t.includes("wedding") || t.includes("hotel") || t.includes("corporate"))
     return "We welcome bulk orders and can offer competitive prices and special discounts depending on quantity. Minimum quantities may depend on the product and order requirements — tell me the product, quantity and delivery area, and I'll send a quote.";
   if (t.includes("deliver") || t.includes("area") || t.includes("kikuyu") || t.includes("limuru") || t.includes("ruaka") || t.includes("kiambu"))
-    return "We aim to serve customers across Kenya, with delivery arranged by your location and order size. We currently deliver around Wangige, Limuru, Kikuyu, Kiambu, Ruaka and many nearby areas — the full list is in our FAQ.";
+    return "We aim to serve customers across Kenya, with delivery arranged by your location and order size. We currently deliver around Wangige, Limuru, Kikuyu, Kiambu, Ruaka and many nearby areas — the full list is on our Delivery & returns page.";
   if (t.includes("class") || t.includes("course") || t.includes("training") || t.includes("learn") || t.includes("enrol"))
-    return "We offer professional soap-making and beauty-product manufacturing training. Our live classes run at the Westlands workshop in Nairobi or online, and the recorded course is self-paced. Tell me your level and I'll point you to the right one.";
+    return "We offer professional soap-making and beauty-product manufacturing training. Our live classes run at the Westlands workshop in Nairobi or online, and the recorded course is self-paced. Each class has its own page under Training — tell me your level and I'll point you to the right one.";
   if (t.includes("dry") || t.includes("sensitive") || t.includes("skin"))
     return "For dry or sensitive skin, start with Goat Milk & Calendula. It's the gentlest bar we make. I can add one to your bag if you like.";
   if (t.includes("price") || t.includes("cost") || t.includes("how much"))
-    return "Bars start at KES 1,200. Gift sets and classes are priced on the page — I can also put a bundle together for you.";
+    return "Bars start at KES 1,200. Gift sets and classes are priced on their pages — I can also put a bundle together for you.";
   if (t.includes("gift"))
     return "Gift sets come wrapped with a hand-written note. Tell me the occasion and I'll help you choose.";
   return "Got it — I'll come back to you here. If we're away from the desk, we'll follow up by email so you're not left waiting.";
@@ -143,15 +143,28 @@ export function ChatWidget() {
 
   return (
     <>
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-gold text-ink shadow-[0_10px_40px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-gold-hover hover:shadow-[0_0_32px_rgba(201,162,39,0.35)] sm:bottom-6 sm:right-6"
-        aria-label={open ? "Close chat" : "Chat with Nice Soaps"}
-        aria-expanded={open}
-        aria-controls="chat-panel"
-      >
-        {open ? <Close className="h-5 w-5" /> : <Chat className="h-6 w-6" />}
-      </button>
+      <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-center gap-3 sm:bottom-6 sm:right-6">
+        {!open && (
+          <a
+            href={brand.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-ink text-gold shadow-[0_10px_40px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-gold hover:text-ink hover:shadow-[0_0_32px_rgba(201,162,39,0.35)]"
+            aria-label={`Order on WhatsApp at ${brand.whatsappNumber}`}
+          >
+            <Whatsapp className="h-6 w-6" />
+          </a>
+        )}
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-gold text-ink shadow-[0_10px_40px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-gold-hover hover:shadow-[0_0_32px_rgba(201,162,39,0.35)]"
+          aria-label={open ? "Close chat" : "Chat with Nice Soaps"}
+          aria-expanded={open}
+          aria-controls="chat-panel"
+        >
+          {open ? <Close className="h-5 w-5" /> : <Chat className="h-6 w-6" />}
+        </button>
+      </div>
 
       {open && (
         <div

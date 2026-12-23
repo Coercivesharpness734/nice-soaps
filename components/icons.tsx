@@ -39,6 +39,12 @@ export const ArrowRight = (p: IconProps) => (
   </svg>
 );
 
+export const ArrowLeft = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M20 12H5M10.5 6.5 5 12l5.5 5.5" />
+  </svg>
+);
+
 export const Plus = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M12 5v14M5 12h14" />
@@ -201,6 +207,14 @@ export const Card = (p: IconProps) => (
     <rect x="2.8" y="5.6" width="18.4" height="12.8" rx="2" />
     <path d="M2.8 10h18.4" />
     <path d="M6.4 14.6h3.2" />
+  </svg>
+);
+
+export const Help = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M9.6 9.4a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.4 1.1-1.4 2.1" />
+    <path d="M12 16.6h.01" strokeWidth="2" />
   </svg>
 );
 

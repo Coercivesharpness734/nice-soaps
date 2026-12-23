@@ -8,19 +8,12 @@ export function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="border-b border-line py-16 sm:py-24" aria-labelledby="faq-title">
-      <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
-          <p className="eyebrow">FAQ</p>
-          <h2 id="faq-title" className="mt-3 max-w-[13ch] text-balance text-[32px] leading-[1.02] sm:text-[44px]">
-            Good questions, short answers.
-          </h2>
-          <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-body/60">
-            Ordering on WhatsApp, delivery areas, bulk discounts, order updates and training. If
-            yours isn&rsquo;t here, ask us in chat.
-          </p>
-        </div>
-
+    <section
+      id="faq"
+      aria-label="Frequently asked questions"
+      className="border-b border-line py-16 sm:py-24"
+    >
+      <div className="shell max-w-[56rem]">
         <div className="border-t border-line">
           {faqs.map((item, i) => {
             const isOpen = open === i;

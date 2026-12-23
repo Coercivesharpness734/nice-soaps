@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChatSection } from "@/components/home/chat-section";
 import { ChatOpenButton } from "@/components/chat-open-button";
-import { CustomOrders } from "@/components/home/custom-orders";
-import { Faq } from "@/components/home/faq";
 import { PageHero } from "@/components/page-hero";
-import { ArrowRight, Bag, Clock, Truck, Whatsapp } from "@/components/icons";
+import { ArrowRight, Bag, Gem, Hand, Help, Truck, Whatsapp } from "@/components/icons";
 import { brand } from "@/lib/brand";
 import { delivery } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "Contact | Nice Soaps",
   description:
-    "Contact Nice Soaps — order on WhatsApp, chat on the site, check delivery across Kenya, and ask about classes, bulk discounts and custom orders.",
+    "Contact Nice Soaps — order on WhatsApp, chat on the site, and find the right page for delivery, bulk quotes, training, order updates and FAQs.",
   alternates: { canonical: "/contact" },
 };
 
@@ -37,23 +35,46 @@ const cards = [
     external: true,
   },
   {
-    icon: Truck,
-    title: "Delivery",
+    icon: Gem,
+    title: "Bulk & custom orders",
     lines: [
-      "We aim to serve customers across Kenya.",
-      "Arrangements depend on your location and order size.",
+      "Shops, wholesalers, hotels, salons, spas, weddings and corporate gifts.",
+      "Competitive prices and special discounts depend on quantity.",
+    ],
+    href: "/bulk-orders",
+    cta: "Request a quote",
+    external: false,
+  },
+  {
+    icon: Truck,
+    title: "Delivery & returns",
+    lines: [
+      "Delivery is arranged across Kenya by your location and order size.",
       `${delivery.featured.join(", ")} and more.`,
     ],
-    href: "/policies#delivery",
+    href: "/delivery",
     cta: "See delivery areas",
     external: false,
   },
   {
-    icon: Clock,
-    title: "Order updates",
-    lines: ["Order confirmations and updates are sent by SMS or email.", brand.hours],
-    href: null,
-    cta: null,
+    icon: Hand,
+    title: "Training & classes",
+    lines: [
+      "Hands-on soap-making classes in Westlands, Nairobi or online, plus recorded and beauty-product training.",
+    ],
+    href: "/training",
+    cta: "View classes",
+    external: false,
+  },
+  {
+    icon: Help,
+    title: "FAQ & order updates",
+    lines: [
+      "Order confirmations and updates are sent by SMS or email.",
+      `Replies during business hours: ${brand.hours}.`,
+    ],
+    href: "/faq",
+    cta: "Read the FAQ",
     external: false,
   },
 ] as const;
@@ -82,8 +103,11 @@ export default function ContactPage() {
         <ChatOpenButton label="Chat on the site" className="btn btn-outline w-full sm:w-auto" />
       </PageHero>
 
-      <section className="border-b border-line py-12 sm:py-16" aria-label="Order and delivery details">
-        <div className="shell grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section
+        className="border-b border-line py-12 sm:py-16"
+        aria-label="Ways to contact and get help"
+      >
+        <div className="shell grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map(({ icon: Icon, title, lines, href, cta, external }) => {
             const inner = (
               <>
@@ -96,24 +120,14 @@ export default function ContactPage() {
                     <p key={line}>{line}</p>
                   ))}
                 </div>
-                {cta && (
-                  <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[10px] uppercase tracking-[0.16em] text-gold">
-                    {cta}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                )}
+                <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[10px] uppercase tracking-[0.16em] text-gold">
+                  {cta}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </>
             );
 
             const className = "card-surface group flex flex-col p-5 sm:p-6";
-
-            if (!href) {
-              return (
-                <article key={title} className={className}>
-                  {inner}
-                </article>
-              );
-            }
 
             if (external) {
               return (
@@ -143,8 +157,6 @@ export default function ContactPage() {
       </section>
 
       <ChatSection />
-      <CustomOrders />
-      <Faq />
     </>
   );
 }

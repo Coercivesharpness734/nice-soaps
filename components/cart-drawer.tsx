@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useCart } from "@/components/cart-context";
 import { SoapArt } from "@/components/soap-art";
@@ -85,9 +86,9 @@ export function CartDrawer() {
                 Six bars are waiting. Start with the charcoal one, or tell us about your skin and
                 we&rsquo;ll choose for you.
               </p>
-              <button onClick={closeCart} className="btn btn-gold mt-7">
-                Shop the collection
-              </button>
+              <Link href="/shop" onClick={closeCart} className="btn btn-gold mt-7">
+                Shop all soaps
+              </Link>
             </div>
           ) : (
             <>

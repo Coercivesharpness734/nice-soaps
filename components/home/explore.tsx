@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Bag, Chat, Hand, Leaf } from "@/components/icons";
+import { ArrowRight, Bag, Chat, Hand, Help, Leaf, Truck } from "@/components/icons";
 
 const pages = [
   {
     href: "/shop",
     icon: Bag,
     title: "Shop",
-    copy: "Six featured bars, two collections, and the wider range of soaps and personal-care products we make.",
+    copy: "Six featured bars and two collections, each with its own page — pick by skin need, add to your bag or order on WhatsApp.",
     cta: "Shop the soaps",
   },
   {
@@ -14,7 +14,7 @@ const pages = [
     icon: Hand,
     title: "Training",
     copy: "Hands-on classes in Westlands, Nairobi or online, a self-paced recorded course, and training for aspiring entrepreneurs.",
-    cta: "See classes & prices",
+    cta: "See the classes",
   },
   {
     href: "/about",
@@ -24,10 +24,24 @@ const pages = [
     cta: "Read our story",
   },
   {
+    href: "/faq",
+    icon: Help,
+    title: "FAQ",
+    copy: "How ordering works, delivery areas, bulk discounts, order updates, product photos and returns.",
+    cta: "Read the answers",
+  },
+  {
+    href: "/delivery",
+    icon: Truck,
+    title: "Delivery & returns",
+    copy: "The areas we deliver to, how delivery is arranged by location and order size, and how returns work.",
+    cta: "Check delivery areas",
+  },
+  {
     href: "/contact",
     icon: Chat,
     title: "Contact",
-    copy: "Order on WhatsApp, chat on the site, check delivery areas or ask about bulk orders and classes.",
+    copy: "Order on WhatsApp, chat on the site, or find the page you need for quotes, delivery or classes.",
     cta: "Get in touch",
   },
 ];
@@ -45,12 +59,12 @@ export function Explore() {
             Find what you came for.
           </h2>
           <p className="mt-4 max-w-[48ch] text-[15px] leading-relaxed text-body/70">
-            Shop the bars, book a class, read how they&rsquo;re made, or get in touch — each has
-            its own page.
+            Shop the bars, book a class, check delivery, read how they&rsquo;re made or get in
+            touch — every section has its own page.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map(({ href, icon: Icon, title, copy, cta }) => (
             <Link
               key={href}

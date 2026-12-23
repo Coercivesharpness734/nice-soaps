@@ -120,28 +120,32 @@ export const products: Product[] = [
 
 export const needs = [
   {
+    slug: "sensitive-skin",
     label: "Sensitive skin",
     note: "Milk, oat, calendula",
     art: "milk" as ArtVariant,
-    href: "#shop",
+    href: "/shop/needs/sensitive-skin",
   },
   {
+    slug: "oily-skin",
     label: "Oily skin",
     note: "Charcoal, neem, clay",
     art: "charcoal" as ArtVariant,
-    href: "#shop",
+    href: "/shop/needs/oily-skin",
   },
   {
+    slug: "moisturising",
     label: "Moisturising",
     note: "Shea, honey, almond",
     art: "honey" as ArtVariant,
-    href: "#shop",
+    href: "/shop/needs/moisturising",
   },
   {
+    slug: "fresh-and-clean",
     label: "Fresh & clean",
     note: "Tea tree, vetiver",
     art: "neem" as ArtVariant,
-    href: "#shop",
+    href: "/shop/needs/fresh-and-clean",
   },
 ] as const;
 
@@ -153,7 +157,7 @@ export const collections = [
     copy: "Charcoal, neem and black seed. Deep clean, quiet finish, no tightness afterwards.",
     art: "charcoal" as ArtVariant,
     cta: "Shop the Deep Clean collection",
-    href: "#shop",
+    href: "/shop/collections/deep-clean",
     gold: false,
   },
   {
@@ -163,64 +167,94 @@ export const collections = [
     copy: "Honey, turmeric, oat and shea — boxed as gift sets, with a hand-written note.",
     art: "bundle" as ArtVariant,
     cta: "Shop gift sets",
-    href: "#shop",
+    href: "/shop/collections/glow",
     gold: true,
   },
 ] as const;
 
 export type Course = {
   id: string;
+  slug: string;
   title: string;
   level: string;
   price: number; // [PLACEHOLDER]
   summary: string;
+  suitable: string;
   duration: string;
   where: string;
   schedule: string;
   format: "live" | "recorded";
   includes: string[];
+  learn: string[];
 };
 
 // [PLACEHOLDER] Class times, formats and schedules are sample content.
 export const courses: Course[] = [
   {
     id: "c_live",
+    slug: "cold-process-soap-making-live",
     title: "Cold-Process Soap Making — Live",
     level: "Beginner",
     price: 6500, // [PLACEHOLDER]
     summary:
       "The full cold-process method in one practical day, from lye safety to a wrapped bar.",
+    suitable:
+      "Home makers who want to make reliable bars for family and friends, or a confident start towards selling.",
     duration: "1 day · 10:00–16:00 EAT",
     where: "Westlands, Nairobi or online",
     schedule: "Saturdays · runs monthly",
     format: "live",
     includes: ["Lye-safety walkthrough", "All oils and moulds", "Four bars to take home"],
+    learn: [
+      "Read a soap recipe and calculate lye safely",
+      "Make a cold-process batch from start to cut",
+      "Spot and fix common soap-making problems",
+      "Cure, wrap and store your bars properly",
+    ],
   },
   {
     id: "c_recorded",
+    slug: "soap-makers-course",
     title: "The Soap Maker's Course",
     level: "Beginner to intermediate",
     price: 4800, // [PLACEHOLDER]
     summary:
       "Make your first bars at your own pace, with the full method broken into short lessons.",
+    suitable:
+      "Self-paced learners who want to learn soap-making properly at home, on their own schedule.",
     duration: "12 lessons · self-paced",
     where: "Online · start anytime",
-    schedule: "Access opens after payment",
+    schedule: "Access opens once payment is confirmed",
     format: "recorded",
     includes: ["Signed video links", "Ask-the-instructor threads", "Certificate on completion"],
+    learn: [
+      "The full cold-process method, lesson by lesson",
+      "Colour, scent and additives made simple",
+      "How to plan batches and price your bars",
+      "A simple routine for curing and storing",
+    ],
   },
   {
     id: "c_milk",
+    slug: "milk-honey-and-colour",
     title: "Milk, Honey & Colour",
     level: "Intermediate",
     price: 5200, // [PLACEHOLDER]
     summary:
       "A half-day for makers ready to move beyond a plain bar into milk, honey and natural colour.",
+    suitable:
+      "Makers who have made a plain bar before and want to add milk, honey and natural colour with confidence.",
     duration: "Half day · 14:00–17:00 EAT",
     where: "Westlands, Nairobi",
     schedule: "Selected Saturday afternoons",
     format: "live",
     includes: ["Milk soap method", "Natural colourants", "Starter kit included"],
+    learn: [
+      "Work with milk and honey in cold-process soap",
+      "Use natural colourants for consistent results",
+      "Adjust a base recipe for a richer bar",
+      "Finish bars for gifting or sale",
+    ],
   },
 ];
 
@@ -288,6 +322,7 @@ export const faqs = [
 export const navLinks = [
   { label: "Shop", href: "/shop" },
   { label: "Training", href: "/training" },
+  { label: "Gold Club", href: "/gold-club" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

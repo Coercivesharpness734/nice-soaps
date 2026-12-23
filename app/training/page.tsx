@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AtelierArt } from "@/components/soap-art";
-import { EnrolButton } from "@/components/enrol-button";
 import { PageHero } from "@/components/page-hero";
-import { ArrowRight, Calendar, Check, Clock, MapPin, Play } from "@/components/icons";
-import { formatPrice } from "@/lib/brand";
+import { ArrowRight, Calendar, Check, Clock, MapPin, Play, Whatsapp } from "@/components/icons";
+import { formatPrice, whatsappOrderUrl } from "@/lib/brand";
 import { courses } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -32,10 +31,17 @@ export default function TrainingPage() {
         }
         description="Hands-on soap-making classes in Westlands, Nairobi or online — a one-day beginner class, a half-day milk and colour class, and a 12-lesson recorded course. Every class starts with lye safety and sends you home with soap you made."
       >
-        <Link href="#classes" className="btn btn-gold w-full sm:w-auto">
-          See classes &amp; prices
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <a
+          href={whatsappOrderUrl(
+            "Hi Nice Soaps, I'd like help choosing a soap-making class.",
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-gold w-full sm:w-auto"
+        >
+          <Whatsapp className="h-4 w-4" />
+          Ask about classes
+        </a>
       </PageHero>
 
       <section
@@ -144,7 +150,13 @@ export default function TrainingPage() {
                     <span className="font-serif text-[24px] leading-none text-ivory">
                       {formatPrice(course.price)}
                     </span>
-                    <EnrolButton title={course.title} level={course.level} />
+                    <Link
+                      href={`/training/${course.slug}`}
+                      className="flex min-h-[44px] items-center gap-1.5 border border-gold/45 px-4 text-[10px] uppercase tracking-[0.16em] text-gold transition-colors hover:bg-gold hover:text-ink"
+                    >
+                      View class
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -152,8 +164,9 @@ export default function TrainingPage() {
           </div>
 
           <p className="mt-6 max-w-[64ch] text-[12px] leading-relaxed text-body/60">
-            Live classes run monthly on Saturdays; the next available date is confirmed in chat
-            when you enrol. Payment details are confirmed with you when you enrol.
+            Live classes run monthly on Saturdays; the next available date is confirmed when you
+            enquire. Each class has its own page with full details and an enrolment form.
+            Payment details are confirmed with you when you enrol.
           </p>
         </div>
       </section>

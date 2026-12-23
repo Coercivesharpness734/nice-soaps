@@ -8,36 +8,38 @@ const columns = [
   {
     title: "Shop",
     links: [
-      { label: "Best sellers", href: "/shop" },
-      { label: "The Deep Clean Collection", href: "/shop#collections" },
-      { label: "The Glow Collection", href: "/shop#collections" },
-      { label: "Gift sets", href: "/shop#collections" },
+      { label: "All soaps", href: "/shop" },
+      { label: "The Deep Clean Collection", href: "/shop/collections/deep-clean" },
+      { label: "The Glow Collection", href: "/shop/collections/glow" },
+      { label: "Full range", href: "/range" },
     ],
   },
   {
-    title: "Learn",
+    title: "Learn & join",
     links: [
-      { label: "Live classes", href: "/training" },
-      { label: "Recorded courses", href: "/training" },
-      { label: "Starter kits", href: "/training" },
-      { label: "Certificates", href: "/training" },
+      { label: "Training", href: "/training" },
+      { label: "Live class", href: "/training/cold-process-soap-making-live" },
+      { label: "Recorded course", href: "/training/soap-makers-course" },
+      { label: "The Gold Club", href: "/gold-club" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "Chat with us", href: "/contact#chat" },
-      { label: "FAQ", href: "/contact#faq" },
-      { label: "Bulk orders", href: "/contact#custom" },
+      { label: "Contact", href: "/contact" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Delivery & returns", href: "/delivery" },
+      { label: "Bulk & custom orders", href: "/bulk-orders" },
     ],
   },
 ];
 
 const policyLinks = [
-  { label: "Privacy", href: "/policies#privacy" },
-  { label: "Terms", href: "/policies#terms" },
-  { label: "Delivery & returns", href: "/policies#delivery" },
-  { label: "Cookies", href: "/policies#cookies" },
+  { label: "Policies", href: "/policies" },
+  { label: "Privacy", href: "/policies/privacy" },
+  { label: "Terms", href: "/policies/terms" },
+  { label: "Delivery & returns", href: "/delivery" },
+  { label: "Cookies", href: "/policies/cookies" },
 ];
 
 const highlights = ["Order on WhatsApp", "Bulk orders welcome", "Delivery across Kenya"];
@@ -93,7 +95,7 @@ export function Footer() {
                 {delivery.featured.join(", ")} and surrounding areas.
               </p>
               <Link
-                href="/policies#delivery"
+                href="/delivery"
                 className="link-gold mt-1 inline-flex min-h-11 items-center text-[12.5px]"
               >
                 See all delivery areas
@@ -108,7 +110,7 @@ export function Footer() {
               <p className="text-[10px] uppercase tracking-[0.2em] text-gold/80">{column.title}</p>
               <ul className="mt-1.5">
                 {column.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href}>
                     <Link
                       href={link.href}
                       className="flex min-h-9 items-center text-[13px] text-body/60 transition-colors hover:text-ivory"

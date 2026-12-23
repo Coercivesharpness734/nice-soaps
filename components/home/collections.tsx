@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SoapArt } from "@/components/soap-art";
 import { ArrowRight, Sparkle } from "@/components/icons";
 import { collections } from "@/lib/products";
@@ -58,7 +59,7 @@ export function Collections() {
                   {collection.copy}
                 </p>
                 <div className="mt-6">
-                  <a
+                  <Link
                     href={collection.href}
                     className={
                       collection.gold
@@ -68,7 +69,7 @@ export function Collections() {
                   >
                     {collection.cta}
                     <ArrowRight className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </div>
                 {collection.gold && (
                   <p className="mt-4 flex items-center gap-2 text-[11.5px] text-body/60">
